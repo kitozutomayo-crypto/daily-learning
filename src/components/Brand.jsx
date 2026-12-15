@@ -1,10 +1,13 @@
-import { Sparkles } from 'lucide-react'
-
 export default function Brand() {
   return (
-    <div className="brand">
-      <div className="brand-icon"><Sparkles size={20} /></div>
-      <div><b>Daily Learning</b><small>毎日、少しずつ。</small></div>
-    </div>
+    <span className="brand">
+      <span className="brand-icon">
+        <img src="/mascots/pink-idle-compatible.png" alt="" />
+      </span>
+      <span>
+        <b>Daily Learning</b>
+        <small>IT日本語・Python・C++</small>
+      </span>
+    </span>
   )
 }

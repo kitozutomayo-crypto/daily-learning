@@ -27,3 +27,6 @@ drop policy if exists "Update own study days" on public.daily_sessions;
 create policy "Update own study days" on public.daily_sessions
   for update to authenticated using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
+-- Optional upgrade for cross-device synchronization of the six daily exercises.
+-- Existing dates, word IDs and legacy Python progress are retained.
+alter table public.daily_sessions add column if not exists programming jsonb;

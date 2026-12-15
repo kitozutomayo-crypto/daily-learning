@@ -1,6 +1,8 @@
-node_modules
-.dist
- dist
+node_modules/
+dist/
 .env
-.env.local
-*.log
+.env.*
+!.env.example
+.vercel/
+
+public/engines/

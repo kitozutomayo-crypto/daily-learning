@@ -1,0 +1,2263 @@
+[
+  {
+    "id": "p001",
+    "description": "1行に整数 a と b が空白区切りで与えられます。a + b を出力してください。",
+    "lesson": "types",
+    "cppHint": "cin で二つの整数を読み取り、和を cout に渡します。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long a, b;\n  cin >> a >> b;\n  cout << a + b;\n}",
+    "cases": [
+      {
+        "input": "3 7",
+        "output": "10"
+      },
+      {
+        "input": "0 0",
+        "output": "0"
+      },
+      {
+        "input": "-13 5",
+        "output": "-8"
+      }
+    ]
+  },
+  {
+    "id": "p002",
+    "description": "整数 n が1つ与えられます。偶数なら Even、奇数なら Odd と出力してください。",
+    "lesson": "conditions",
+    "cppHint": "2 で割った余りを 0 と比較します。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  cout << (n % 2 == 0 ? \"Even\" : \"Odd\");\n}",
+    "cases": [
+      {
+        "input": "13",
+        "output": "Odd"
+      },
+      {
+        "input": "0",
+        "output": "Even"
+      },
+      {
+        "input": "-5",
+        "output": "Odd"
+      }
+    ]
+  },
+  {
+    "id": "p003",
+    "description": "整数 a と b が与えられます。積 a × b が偶数なら Even、奇数なら Odd と出力してください。",
+    "lesson": "conditions",
+    "cppHint": "少なくとも一方が偶数なら積も偶数になります。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int a, b;\n  cin >> a >> b;\n  cout << (a % 2 == 0 || b % 2 == 0 ? \"Even\" : \"Odd\");\n}",
+    "cases": [
+      {
+        "input": "3 4",
+        "output": "Even"
+      },
+      {
+        "input": "3 5",
+        "output": "Odd"
+      },
+      {
+        "input": "0 9",
+        "output": "Even"
+      }
+    ]
+  },
+  {
+    "id": "p004",
+    "description": "0と1だけからなる長さ3の文字列 s が与えられます。文字 1 が何個含まれるか出力してください。",
+    "lesson": "types",
+    "cppHint": "文字 1 と整数 1 は別の値です。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  string s;\n  cin >> s;\n  cout << count(s.begin(), s.end(), '1');\n}",
+    "cases": [
+      {
+        "input": "101",
+        "output": "2"
+      },
+      {
+        "input": "000",
+        "output": "0"
+      },
+      {
+        "input": "111",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": "p005",
+    "description": "正の整数 n が与えられます。1 + 2 + … + n の値を出力してください。",
+    "lesson": "loops",
+    "cppHint": "1 から n までを足していきます。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long n, s = 0;\n  cin >> n;\n  for (int i = 1; i <= n; i++)\n    s += i;\n  cout << s;\n}",
+    "cases": [
+      {
+        "input": "5",
+        "output": "15"
+      },
+      {
+        "input": "1",
+        "output": "1"
+      },
+      {
+        "input": "10",
+        "output": "55"
+      }
+    ]
+  },
+  {
+    "id": "p006",
+    "description": "1行目に正の整数 n、2行目に n 個の整数が与えられます。その最大値を出力してください。",
+    "lesson": "lists",
+    "cppHint": "最大値の初期値には最初の要素を使うと、すべて負の数でも動きます。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main() {\n  int n, x, b;\n  cin >> n >> b;\n  for (int i = 1; i < n; i++) {\n    cin >> x;\n    b = max(x, b);\n  }\n  cout << b;\n}",
+    "cases": [
+      {
+        "input": "4\n2 9 1 5",
+        "output": "9"
+      },
+      {
+        "input": "3\n-8 -1 -6",
+        "output": "-1"
+      },
+      {
+        "input": "1\n0",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "id": "p007",
+    "description": "1行目に正の整数 n、2行目に n 人の点数が与えられます。60点以上の人数を出力してください。",
+    "lesson": "conditions",
+    "cppHint": "60 点ちょうども合格です。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int n, x, k = 0;\n  cin >> n;\n  while (n--) {\n    cin >> x;\n    k += x >= 60;\n  }\n  cout << k;\n}",
+    "cases": [
+      {
+        "input": "5\n80 55 60 42 91",
+        "output": "3"
+      },
+      {
+        "input": "3\n59 59 0",
+        "output": "0"
+      },
+      {
+        "input": "2\n60 100",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": "p008",
+    "description": "1行目に正の整数 n、2行目に n 個の整数が与えられます。異なる値が何種類あるか出力してください。",
+    "lesson": "dicts",
+    "cppHint": "set は同じ値を重複して登録しません。",
+    "cppSolution": "#include <iostream>\n#include <set>\nusing namespace std;\nint main() {\n  int n, x;\n  cin >> n;\n  set<int> s;\n  while (n--) {\n    cin >> x;\n    s.insert(x);\n  }\n  cout << s.size();\n}",
+    "cases": [
+      {
+        "input": "6\n1 2 2 3 1 4",
+        "output": "4"
+      },
+      {
+        "input": "4\n1 1 1 1",
+        "output": "1"
+      },
+      {
+        "input": "3\n-2 0 5",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": "p009",
+    "description": "小文字の英字だけからなる文字列 s が与えられます。文字 a の出現回数を出力してください。",
+    "lesson": "types",
+    "cppHint": "各文字を a と比較します。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  string s;\n  cin >> s;\n  cout << count(s.begin(), s.end(), 'a');\n}",
+    "cases": [
+      {
+        "input": "banana",
+        "output": "3"
+      },
+      {
+        "input": "book",
+        "output": "0"
+      },
+      {
+        "input": "aaaa",
+        "output": "4"
+      }
+    ]
+  },
+  {
+    "id": "p010",
+    "description": "1行目に正の整数 n、2行目に n 個の整数が与えられます。小さい順に空白区切りで出力してください。",
+    "lesson": "lists",
+    "cppHint": "sort の範囲は begin() から end() の直前までです。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  vector<int> a(n);\n  for (int &x : a)\n    cin >> x;\n  sort(a.begin(), a.end());\n  for (int x : a)\n    cout << x << \" \";\n}",
+    "cases": [
+      {
+        "input": "5\n9 1 4 2 7",
+        "output": "1 2 4 7 9"
+      },
+      {
+        "input": "3\n2 2 -1",
+        "output": "-1 2 2"
+      },
+      {
+        "input": "1\n8",
+        "output": "8"
+      }
+    ]
+  },
+  {
+    "id": "p011",
+    "description": "整数 n が与えられます。正なら Positive、負なら Negative、0なら Zero と出力してください。",
+    "lesson": "conditions",
+    "cppHint": "正、負、どちらでもない場合に分けます。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int x;\n  cin >> x;\n  cout << (x > 0 ? \"Positive\" : x < 0 ? \"Negative\" : \"Zero\");\n}",
+    "cases": [
+      {
+        "input": "-4",
+        "output": "Negative"
+      },
+      {
+        "input": "0",
+        "output": "Zero"
+      },
+      {
+        "input": "7",
+        "output": "Positive"
+      }
+    ]
+  },
+  {
+    "id": "p012",
+    "description": "半角英数字の文字列 s が与えられます。文字の順序を逆にして出力してください。",
+    "lesson": "lists",
+    "cppHint": "reverse で配列と同じように文字を反転できます。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  string s;\n  cin >> s;\n  reverse(s.begin(), s.end());\n  cout << s;\n}",
+    "cases": [
+      {
+        "input": "python",
+        "output": "nohtyp"
+      },
+      {
+        "input": "A",
+        "output": "A"
+      },
+      {
+        "input": "203a",
+        "output": "a302"
+      }
+    ]
+  },
+  {
+    "id": "p013",
+    "description": "1行目に正の整数 n、2行目に n 個の整数が与えられます。偶数だけを足した合計を出力してください。偶数がなければ0を出力します。",
+    "lesson": "loops",
+    "cppHint": "条件を満たす要素だけ足します。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int n, x;\n  cin >> n;\n  long long s = 0;\n  while (n--) {\n    cin >> x;\n    if (x % 2 == 0)\n      s += x;\n  }\n  cout << s;\n}",
+    "cases": [
+      {
+        "input": "5\n3 8 4 7 2",
+        "output": "14"
+      },
+      {
+        "input": "2\n1 3",
+        "output": "0"
+      },
+      {
+        "input": "4\n-6 0 2 1",
+        "output": "-4"
+      }
+    ]
+  },
+  {
+    "id": "p014",
+    "description": "正の整数 n が与えられます。1以上 n 以下にある3の倍数の個数を出力してください。",
+    "lesson": "loops",
+    "cppHint": "正の倍数は 3、6、9 と続きます。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  cout << n / 3;\n}",
+    "cases": [
+      {
+        "input": "10",
+        "output": "3"
+      },
+      {
+        "input": "2",
+        "output": "0"
+      },
+      {
+        "input": "12",
+        "output": "4"
+      }
+    ]
+  },
+  {
+    "id": "p015",
+    "description": "半角英数字の文字列 s が与えられます。文字数を出力してください。",
+    "lesson": "types",
+    "cppHint": "英数字は 1 文字が 1 バイトです。",
+    "cppSolution": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  string s;\n  cin >> s;\n  cout << s.size();\n}",
+    "cases": [
+      {
+        "input": "learning",
+        "output": "8"
+      },
+      {
+        "input": "x",
+        "output": "1"
+      },
+      {
+        "input": "IT2026",
+        "output": "6"
+      }
+    ]
+  },
+  {
+    "id": "p016",
+    "description": "1行目に正の整数 n、2行目に n 個の整数が与えられます。算術平均を小数第2位まで出力してください。",
+    "lesson": "functions",
+    "cppHint": "実数で割り算して fixed と setprecision を使います。",
+    "cppSolution": "#include <iomanip>\n#include <iostream>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  double x, s = 0;\n  for (int i = 0; i < n; i++) {\n    cin >> x;\n    s += x;\n  }\n  cout << fixed << setprecision(2) << s / n;\n}",
+    "cases": [
+      {
+        "input": "4\n1 2 3 6",
+        "output": "3.00"
+      },
+      {
+        "input": "3\n1 1 2",
+        "output": "1.33"
+      },
+      {
+        "input": "2\n-1 0",
+        "output": "-0.50"
+      }
+    ]
+  },
+  {
+    "id": "p017",
+    "description": "1行目に正の整数 n、2行目に n 個の英単語が空白区切りで与えられます。3行目に指定された単語 q が与えられます。q が何回現れるか出力してください。",
+    "lesson": "dicts",
+    "cppHint": "map のキーを単語、値を回数にします。",
+    "cppSolution": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\nint main() {\n  int n;\n  string s;\n  cin >> n;\n  map<string, int> m;\n  while (n--) {\n    cin >> s;\n    m[s]++;\n  }\n  cin >> s;\n  cout << m[s];\n}",
+    "cases": [
+      {
+        "input": "5\ncat dog cat bird cat\ncat",
+        "output": "3"
+      },
+      {
+        "input": "2\na b\nc",
+        "output": "0"
+      },
+      {
+        "input": "3\na a b\na",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": "p018",
+    "description": "1行目に正の整数 n、2行目に n 個の整数が与えられます。異なる値が2種類以上あると保証されます。2番目に大きい異なる値を出力してください。",
+    "lesson": "lists",
+    "cppHint": "重複を除いて大きい方から 2 番目を選びます。",
+    "cppSolution": "#include <iostream>\n#include <iterator>\n#include <set>\nusing namespace std;\nint main() {\n  int n, x;\n  cin >> n;\n  set<int> s;\n  while (n--) {\n    cin >> x;\n    s.insert(x);\n  }\n  cout << *next(s.rbegin());\n}",
+    "cases": [
+      {
+        "input": "6\n8 2 8 7 3 7",
+        "output": "7"
+      },
+      {
+        "input": "2\n3 1",
+        "output": "1"
+      },
+      {
+        "input": "4\n-4 -2 -2 -9",
+        "output": "-4"
+      }
+    ]
+  },
+  {
+    "id": "p019",
+    "description": "小文字の英字だけからなる文字列 s が与えられます。前から読んでも後ろから読んでも同じなら Yes、違えば No を出力してください。",
+    "lesson": "tests",
+    "cppHint": "文字列を反転したコピーと元の値を比較します。",
+    "cppSolution": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  string s;\n  cin >> s;\n  cout << (s == string(s.rbegin(), s.rend()) ? \"Yes\" : \"No\");\n}",
+    "cases": [
+      {
+        "input": "level",
+        "output": "Yes"
+      },
+      {
+        "input": "ab",
+        "output": "No"
+      },
+      {
+        "input": "z",
+        "output": "Yes"
+      }
+    ]
+  },
+  {
+    "id": "p020",
+    "description": "1行目に正の整数 n、2行目に n 個の整数が与えられます。各値の最初の出現だけを残し、元の順番で空白区切りに出力してください。",
+    "lesson": "dicts",
+    "cppHint": "set への挿入が初めて成功したときだけ表示します。",
+    "cppSolution": "#include <iostream>\n#include <set>\nusing namespace std;\nint main() {\n  int n, x;\n  cin >> n;\n  set<int> s;\n  while (n--) {\n    cin >> x;\n    if (s.insert(x).second)\n      cout << x << \" \";\n  }\n}",
+    "cases": [
+      {
+        "input": "7\n4 2 4 3 2 1 3",
+        "output": "4 2 3 1"
+      },
+      {
+        "input": "4\n5 5 5 5",
+        "output": "5"
+      },
+      {
+        "input": "3\n3 1 2",
+        "output": "3 1 2"
+      }
+    ]
+  },
+  {
+    "id": "p021",
+    "description": "1行目に正の整数 n、2行目に n 個の整数、3行目に整数 x が与えられます。x が最初に現れる位置を0から数えて出力してください。存在しなければ -1 を出力します。",
+    "lesson": "lists",
+    "cppHint": "見つかったらその位置を出力して終了します。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n  int n, t;\n  cin >> n;\n  vector<int> a(n);\n  for (auto &x : a)\n    cin >> x;\n  cin >> t;\n  auto pos = find(a.begin(), a.end(), t);\n  if (pos == a.end())\n    cout << -1;\n  else\n    cout << pos - a.begin();\n}",
+    "cases": [
+      {
+        "input": "5\n9 4 7 4 1\n4",
+        "output": "1"
+      },
+      {
+        "input": "3\n1 4 3\n7",
+        "output": "-1"
+      },
+      {
+        "input": "2\n2 2\n2",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "id": "p022",
+    "description": "小文字の英字だけからなる文字列 s が与えられます。登場した文字をアルファベット順に並べ、各行に「文字 回数」の形式で出力してください。",
+    "lesson": "dicts",
+    "cppHint": "map はキーの昇順で走査できます。",
+    "cppSolution": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\nint main() {\n  string s;\n  cin >> s;\n  map<char, int> m;\n  for (char x : s)\n    m[x]++;\n  for (auto [x, k] : m)\n    cout << x << \" \" << k << endl;\n}",
+    "cases": [
+      {
+        "input": "banana",
+        "output": "a 3\nb 1\nn 2"
+      },
+      {
+        "input": "aa",
+        "output": "a 2"
+      },
+      {
+        "input": "cab",
+        "output": "a 1\nb 1\nc 1"
+      }
+    ]
+  },
+  {
+    "id": "p023",
+    "description": "1行目に正の整数 n、2行目に n 個の整数が与えられます。先頭から順に足した累積和を空白区切りで出力してください。",
+    "lesson": "loops",
+    "cppHint": "直前までの和を変数に残します。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int n, x;\n  long long s = 0;\n  cin >> n;\n  while (n--) {\n    cin >> x;\n    s += x;\n    cout << s << \" \";\n  }\n}",
+    "cases": [
+      {
+        "input": "5\n2 1 3 4 2",
+        "output": "2 3 6 10 12"
+      },
+      {
+        "input": "3\n-2 3 0",
+        "output": "-2 1 1"
+      },
+      {
+        "input": "1\n5",
+        "output": "5"
+      }
+    ]
+  },
+  {
+    "id": "p024",
+    "description": "正の整数 a と b が与えられます。2数の最大公約数を出力してください。",
+    "lesson": "functions",
+    "cppHint": "C++17 の gcd は numeric で使えます。",
+    "cppSolution": "#include <iostream>\n#include <numeric>\nusing namespace std;\nint main() {\n  int a, b;\n  cin >> a >> b;\n  cout << gcd(a, b);\n}",
+    "cases": [
+      {
+        "input": "18 24",
+        "output": "6"
+      },
+      {
+        "input": "7 11",
+        "output": "1"
+      },
+      {
+        "input": "20 5",
+        "output": "5"
+      }
+    ]
+  },
+  {
+    "id": "p025",
+    "description": "1行目に2以上の整数 n、2行目に n 個の整数が与えられます。隣り合う要素について「後ろ − 前」の差を順に空白区切りで出力してください。",
+    "lesson": "lists",
+    "cppHint": "前の値を保存し、次の値との差を出します。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int n, x, y;\n  cin >> n >> x;\n  for (int i = 1; i < n; i++) {\n    cin >> y;\n    cout << y - x << \" \";\n    x = y;\n  }\n}",
+    "cases": [
+      {
+        "input": "5\n3 8 6 6 10",
+        "output": "5 -2 0 4"
+      },
+      {
+        "input": "2\n5 1",
+        "output": "-4"
+      },
+      {
+        "input": "4\n1 1 2 3",
+        "output": "0 1 1"
+      }
+    ]
+  },
+  {
+    "id": "p026",
+    "description": "1行目に正の整数 n と m、2行目に n 個、3行目に m 個の整数が与えられます。両方に含まれる異なる整数を昇順で出力してください。共通要素がなければ空行を出力します。",
+    "lesson": "dicts",
+    "cppHint": "二つの集合を作り、一方の各値がもう一方にあるかを調べます。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <set>\nusing namespace std;\nint main() {\n  int n, m, x;\n  cin >> n >> m;\n  set<int> a, b;\n  while (n--) {\n    cin >> x;\n    a.insert(x);\n  }\n  while (m--) {\n    cin >> x;\n    b.insert(x);\n  }\n  for (int v : a)\n    if (b.count(v))\n      cout << v << \" \";\n  cout << endl;\n}",
+    "cases": [
+      {
+        "input": "4 5\n1 4 6 8\n4 4 7 8 9",
+        "output": "4 8"
+      },
+      {
+        "input": "2 2\n1 2\n3 4",
+        "output": ""
+      },
+      {
+        "input": "3 3\n4 1 4\n1 4 4",
+        "output": "1 4"
+      }
+    ]
+  },
+  {
+    "id": "p027",
+    "description": "1行目に正の整数 n、2行目に n 個の小文字の英単語が与えられます。文字数の短い順、同じ長さなら辞書順に、1行1単語で出力してください。",
+    "lesson": "functions",
+    "cppHint": "比較関数で長さを優先し、同じ長さなら文字列を比較します。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  vector<string> a(n);\n  for (auto &x : a)\n    cin >> x;\n  sort(a.begin(), a.end(), [](const auto &x, const auto &y) {\n    return x.size() == y.size() ? x < y : x.size() < y.size();\n  });\n  for (auto &x : a)\n    cout << x << endl;\n}",
+    "cases": [
+      {
+        "input": "4\npear fig apple ant",
+        "output": "ant\nfig\npear\napple"
+      },
+      {
+        "input": "3\nba aa c",
+        "output": "c\naa\nba"
+      },
+      {
+        "input": "1\njp",
+        "output": "jp"
+      }
+    ]
+  },
+  {
+    "id": "p028",
+    "description": "小文字の英字だけからなる文字列 s が与えられます。母音 a, e, i, o, u が合計何個あるか出力してください。",
+    "lesson": "loops",
+    "cppHint": "母音の一覧に各文字が含まれているか調べます。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  string s, v = \"aeiou\";\n  cin >> s;\n  int n = 0;\n  for (char c : s)\n    n += v.find(c) != string::npos;\n  cout << n;\n}",
+    "cases": [
+      {
+        "input": "education",
+        "output": "5"
+      },
+      {
+        "input": "sky",
+        "output": "0"
+      },
+      {
+        "input": "aeioua",
+        "output": "6"
+      }
+    ]
+  },
+  {
+    "id": "p029",
+    "description": "1行目に正の整数 h と w が与えられ、続く h 行にはそれぞれ w 個の整数が並びます。各行の合計を1行ずつ出力してください。",
+    "lesson": "loops",
+    "cppHint": "行ごとに合計を 0 に戻します。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int h, w, x;\n  cin >> h >> w;\n  while (h--) {\n    long long s = 0;\n    for (int i = 0; i < w; i++) {\n      cin >> x;\n      s += x;\n    }\n    cout << s << endl;\n  }\n}",
+    "cases": [
+      {
+        "input": "2 3\n1 2 3\n4 5 6",
+        "output": "6\n15"
+      },
+      {
+        "input": "1 2\n0 8",
+        "output": "8"
+      },
+      {
+        "input": "2 1\n-2\n7",
+        "output": "-2\n7"
+      }
+    ]
+  },
+  {
+    "id": "p030",
+    "description": "1行目に正の整数 n と整数 l, r（l ≤ r）、2行目に n 個の整数が与えられます。l 以上 r 以下の整数が何個あるか出力してください。",
+    "lesson": "conditions",
+    "cppHint": "範囲の両端を含みます。C++ では二つの比較を && で結びます。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int n, l, r, x, k = 0;\n  cin >> n >> l >> r;\n  while (n--) {\n    cin >> x;\n    k += l <= x && x <= r;\n  }\n  cout << k;\n}",
+    "cases": [
+      {
+        "input": "6 3 7\n2 3 7 9 5 1",
+        "output": "3"
+      },
+      {
+        "input": "3 1 1\n1 1 2",
+        "output": "2"
+      },
+      {
+        "input": "4 2 5\n-1 0 6 10",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "id": "p031",
+    "description": "1行目に正の整数 n、2行目に昇順（重複可）の n 個の整数、3行目に整数 x が与えられます。x が含まれれば Yes、なければ No と出力してください。",
+    "lesson": "tests",
+    "cppHint": "整列済みの範囲では binary_search を使えます。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n  int n, x;\n  cin >> n;\n  vector<int> a(n);\n  for (int &v : a)\n    cin >> v;\n  cin >> x;\n  cout << (binary_search(a.begin(), a.end(), x) ? \"Yes\"\n                                                : \"No\");\n}",
+    "cases": [
+      {
+        "input": "6\n1 2 2 4 7 9\n4",
+        "output": "Yes"
+      },
+      {
+        "input": "1\n2\n1",
+        "output": "No"
+      },
+      {
+        "input": "3\n-2 0 1\n-2",
+        "output": "Yes"
+      }
+    ]
+  },
+  {
+    "id": "p032",
+    "description": "1行目に正の整数 n、2行目に n 個の整数が与えられます。最も出現回数の多い整数を出力してください。回数が同じなら小さい整数を選びます。",
+    "lesson": "dicts",
+    "cppHint": "昇順で調べ、回数が厳密に増えたときだけ答えを更新します。",
+    "cppSolution": "#include <iostream>\n#include <map>\nusing namespace std;\nint main() {\n  int n, x, b = 0, k = 0;\n  cin >> n;\n  map<int, int> m;\n  while (n--) {\n    cin >> x;\n    m[x]++;\n  }\n  for (auto [v, c] : m)\n    if (c > k) {\n      b = v;\n      k = c;\n    }\n  cout << b;\n}",
+    "cases": [
+      {
+        "input": "7\n4 2 4 3 2 2 4",
+        "output": "2"
+      },
+      {
+        "input": "2\n7 -1",
+        "output": "-1"
+      },
+      {
+        "input": "5\n1 3 3 3 2",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": "p033",
+    "description": "1以上の整数 n が与えられます。n が素数なら Yes、そうでなければ No と出力してください。",
+    "lesson": "functions",
+    "cppHint": "約数は平方根まで調べれば十分です。1 は素数ではありません。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long n;\n  cin >> n;\n  bool prime = n >= 2;\n  for (long long i = 2; i <= n / i; i++)\n    if (n % i == 0) {\n      prime = false;\n      break;\n    }\n  cout << (prime ? \"Yes\" : \"No\");\n}",
+    "cases": [
+      {
+        "input": "29",
+        "output": "Yes"
+      },
+      {
+        "input": "1",
+        "output": "No"
+      },
+      {
+        "input": "49",
+        "output": "No"
+      }
+    ]
+  },
+  {
+    "id": "p034",
+    "description": "1行目に正の整数 n、2行目に n 個の整数が与えられます。空でない連続部分列の和の最大値を出力してください。",
+    "lesson": "tests",
+    "cppHint": "直前の区間を延ばすか、現在の要素から始めるかを比べます。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main() {\n  int n;\n  long long x, cur, best;\n  cin >> n >> cur;\n  best = cur;\n  while (--n) {\n    cin >> x;\n    cur = max(x, cur + x);\n    best = max(best, cur);\n  }\n  cout << best;\n}",
+    "cases": [
+      {
+        "input": "7\n-2 3 -1 5 -6 2 4",
+        "output": "7"
+      },
+      {
+        "input": "3\n-5 -2 -7",
+        "output": "-2"
+      },
+      {
+        "input": "4\n3 4 -2 6",
+        "output": "11"
+      }
+    ]
+  },
+  {
+    "id": "p035",
+    "description": "文字 ( と ) だけからなる文字列 s が与えられます。すべての括弧が正しく対応している場合は Yes、そうでなければ No と出力してください。",
+    "lesson": "tests",
+    "cppHint": "途中で閉じ括弧が多くなっていないかも確認します。",
+    "cppSolution": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  string s;\n  cin >> s;\n  int d = 0;\n  bool ok = true;\n  for (char c : s) {\n    d += c == '(' ? 1 : -1;\n    if (d < 0)\n      ok = false;\n  }\n  cout << (ok && d == 0 ? \"Yes\" : \"No\");\n}",
+    "cases": [
+      {
+        "input": "(()())",
+        "output": "Yes"
+      },
+      {
+        "input": ")(",
+        "output": "No"
+      },
+      {
+        "input": "(()",
+        "output": "No"
+      }
+    ]
+  },
+  {
+    "id": "p036",
+    "description": "1行目に正の整数 n と q、2行目に n 個の整数が与えられます。続く q 行に1始まりの区間 l, r（1 ≤ l ≤ r ≤ n）が与えられるので、各区間の和を1行ずつ出力してください。",
+    "lesson": "lists",
+    "cppHint": "累積和に先頭の 0 を用意し、二つの累積和の差を求めます。",
+    "cppSolution": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n  int n, q, l, r;\n  cin >> n >> q;\n  vector<long long> s(n + 1);\n  for (int i = 1; i <= n; i++) {\n    cin >> s[i];\n    s[i] += s[i - 1];\n  }\n  while (q--) {\n    cin >> l >> r;\n    cout << s[r] - s[l - 1] << endl;\n  }\n}",
+    "cases": [
+      {
+        "input": "5 3\n2 4 1 3 6\n1 3\n2 5\n4 4",
+        "output": "7\n14\n3"
+      },
+      {
+        "input": "1 1\n8\n1 1",
+        "output": "8"
+      },
+      {
+        "input": "3 2\n-1 4 0\n1 3\n2 2",
+        "output": "3\n4"
+      }
+    ]
+  },
+  {
+    "id": "p037",
+    "description": "空でない小文字の英字文字列 s が与えられます。同じ文字が連続する最長の長さを出力してください。",
+    "lesson": "loops",
+    "cppHint": "同じ文字が続いた回数と、これまでの最大値を別々に管理します。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  string s;\n  cin >> s;\n  int best = 1, n = 1;\n  for (size_t i = 1; i < s.size(); i++) {\n    n = s[i] == s[i - 1] ? n + 1 : 1;\n    best = max(n, best);\n  }\n  cout << best;\n}",
+    "cases": [
+      {
+        "input": "aaabbccccd",
+        "output": "4"
+      },
+      {
+        "input": "x",
+        "output": "1"
+      },
+      {
+        "input": "aabbaaaaa",
+        "output": "5"
+      }
+    ]
+  },
+  {
+    "id": "p038",
+    "description": "1行目に正の整数 n と整数 t、2行目に n 個の整数が与えられます。異なる位置の2要素の和が t になる組が存在すれば Yes、なければ No と出力してください。",
+    "lesson": "tests",
+    "cppHint": "現在の値を登録する前に、相手になる値が登場済みかを調べます。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <set>\nusing namespace std;\nint main() {\n  int n;\n  long long t, x;\n  cin >> n >> t;\n  set<long long> s;\n  bool ok = false;\n  while (n--) {\n    cin >> x;\n    if (s.count(t - x))\n      ok = true;\n    s.insert(x);\n  }\n  cout << (ok ? \"Yes\" : \"No\");\n}",
+    "cases": [
+      {
+        "input": "5 10\n3 8 4 6 1",
+        "output": "Yes"
+      },
+      {
+        "input": "1 10\n5",
+        "output": "No"
+      },
+      {
+        "input": "2 6\n3 3",
+        "output": "Yes"
+      }
+    ]
+  },
+  {
+    "id": "p039",
+    "description": "0以上90以下の整数 n が与えられます。F(0)=0、F(1)=1、F(n)=F(n-1)+F(n-2) で定義される F(n) を出力してください。",
+    "lesson": "functions",
+    "cppHint": "連続する 2 項を保持し、古い値を使って新しい項を作ります。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  long long a = 0, b = 1;\n  while (n--) {\n    long long c = a + b;\n    a = b;\n    b = c;\n  }\n  cout << a;\n}",
+    "cases": [
+      {
+        "input": "8",
+        "output": "21"
+      },
+      {
+        "input": "0",
+        "output": "0"
+      },
+      {
+        "input": "12",
+        "output": "144"
+      }
+    ]
+  },
+  {
+    "id": "p040",
+    "description": "小文字の英字だけからなる文字列 s が与えられます。異なる文字だけで構成される連続部分文字列の最大の長さを出力してください。空文字列は与えられません。",
+    "lesson": "tests",
+    "cppHint": "同じ文字が区間内に再登場したら、左端を前回の位置の次まで進めます。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\nint main() {\n  string s;\n  cin >> s;\n  map<char, int> nextpos;\n  int l = 0, b = 0;\n  for (int r = 0; r < (int)s.size(); r++) {\n    l = max(l, nextpos[s[r]]);\n    nextpos[s[r]] = r + 1;\n    b = max(b, r - l + 1);\n  }\n  cout << b;\n}",
+    "cases": [
+      {
+        "input": "abcaef",
+        "output": "5"
+      },
+      {
+        "input": "abba",
+        "output": "2"
+      },
+      {
+        "input": "aaaa",
+        "output": "1"
+      }
+    ]
+  },
+  {
+    "id": "p041",
+    "description": "1行に1個以上の整数が空白区切りで与えられます。各整数を2倍にし、元の順番で1行ずつ出力してください。",
+    "lesson": "loops",
+    "cppHint": "入力が終わるまで while(cin >> x) で読み取れます。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long x;\n  while (cin >> x)\n    cout << x * 2 << endl;\n}",
+    "cases": [
+      {
+        "input": "3 1 -2",
+        "output": "6\n2\n-4"
+      },
+      {
+        "input": "0",
+        "output": "0"
+      },
+      {
+        "input": "4 -9",
+        "output": "8\n-18"
+      }
+    ]
+  },
+  {
+    "id": "p042",
+    "description": "1行に1個以上の整数が与えられます。要素の個数と同じ回数だけ、先頭の整数を1行ずつ出力してください。",
+    "lesson": "lists",
+    "cppHint": "先頭の値を保存しておきます。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int x, first;\n  cin >> first;\n  cout << first << endl;\n  while (cin >> x)\n    cout << first << endl;\n}",
+    "cases": [
+      {
+        "input": "10 20 30",
+        "output": "10\n10\n10"
+      },
+      {
+        "input": "-2",
+        "output": "-2"
+      },
+      {
+        "input": "0 3",
+        "output": "0\n0"
+      }
+    ]
+  },
+  {
+    "id": "p043",
+    "description": "1行に1個以上の整数が与えられます。負の数の個数を出力してください。",
+    "lesson": "conditions",
+    "cppHint": "0 は負の数に含まれません。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int x, n = 0;\n  while (cin >> x)\n    if (x < 0)\n      n++;\n  cout << n;\n}",
+    "cases": [
+      {
+        "input": "-3 0 4 -1 -8",
+        "output": "3"
+      },
+      {
+        "input": "0 1 2",
+        "output": "0"
+      },
+      {
+        "input": "-1 -2",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": "p044",
+    "description": "1行に1個以上の整数が与えられます。各整数から先頭の整数を引いた値を、元の順番で1行ずつ出力してください。",
+    "lesson": "lists",
+    "cppHint": "先頭の値と先頭自身の差は 0 です。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long x, a;\n  cin >> a;\n  cout << 0 << endl;\n  while (cin >> x)\n    cout << x - a << endl;\n}",
+    "cases": [
+      {
+        "input": "5 8 2 10",
+        "output": "0\n3\n-3\n5"
+      },
+      {
+        "input": "4",
+        "output": "0"
+      },
+      {
+        "input": "-1 0 6",
+        "output": "0\n1\n7"
+      }
+    ]
+  },
+  {
+    "id": "p045",
+    "description": "1行に1個以上の整数が与えられます。先頭から各位置までに現れた最大値を、空白区切りで出力してください。",
+    "lesson": "loops",
+    "cppHint": "最初の値で最大値を初期化します。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main() {\n  int x, m;\n  cin >> m;\n  cout << m;\n  while (cin >> x) {\n    m = max(m, x);\n    cout << \" \" << m;\n  }\n}",
+    "cases": [
+      {
+        "input": "-3 2 1 7 4",
+        "output": "-3 2 2 7 7"
+      },
+      {
+        "input": "-5 -6 -2",
+        "output": "-5 -5 -2"
+      },
+      {
+        "input": "1 1",
+        "output": "1 1"
+      }
+    ]
+  },
+  {
+    "id": "p046",
+    "description": "1行目に正の整数 n が与えられます。続く n 行には整数が2個ずつ並びます。各行の2番目の値を1行ずつ出力してください。",
+    "lesson": "lists",
+    "cppHint": "行を二つの変数に読み込み、後ろの値だけ表示します。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int n, x, y;\n  cin >> n;\n  while (n--) {\n    cin >> x >> y;\n    cout << y << endl;\n  }\n}",
+    "cases": [
+      {
+        "input": "3\n10 20\n30 40\n50 60",
+        "output": "20\n40\n60"
+      },
+      {
+        "input": "1\n1 0",
+        "output": "0"
+      },
+      {
+        "input": "2\n-3 8\n3 -1",
+        "output": "8\n-1"
+      }
+    ]
+  },
+  {
+    "id": "p047",
+    "description": "1行目に正の整数 n、続く n 行に2個の整数が与えられます。二次元リストに保存し、各行について2番目の値から1番目の値を引いた結果を1行ずつ出力してください。",
+    "lesson": "lists",
+    "cppHint": "各ペアの second から first を引きます。",
+    "cppSolution": "#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  vector<pair<int, int>> a(n);\n  for (auto &[x, y] : a)\n    cin >> x >> y;\n  for (auto [x, y] : a)\n    cout << y - x << endl;\n}",
+    "cases": [
+      {
+        "input": "3\n2 9\n8 3\n4 4",
+        "output": "7\n-5\n0"
+      },
+      {
+        "input": "1\n2 2",
+        "output": "0"
+      },
+      {
+        "input": "2\n-3 1\n4 -1",
+        "output": "4\n-5"
+      }
+    ],
+    "cppDescription": "1行目に正の整数 n、続く n 行に2個の整数が与えられます。整数のペアを配列に保存し、各行について2番目の値から1番目の値を引いた結果を1行ずつ出力してください。"
+  },
+  {
+    "id": "p048",
+    "description": "1行目に正の整数 n、続く n 行に2個の整数が与えられます。二次元リストに保存し、最後の行の2個の整数の合計を出力してください。",
+    "lesson": "lists",
+    "cppHint": "back() から最後のペアを取り出します。",
+    "cppSolution": "#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  vector<pair<int, int>> a(n);\n  for (auto &[x, y] : a)\n    cin >> x >> y;\n  auto [x, y] = a.back();\n  cout << x + y;\n}",
+    "cases": [
+      {
+        "input": "3\n1 9\n4 5\n7 8",
+        "output": "15"
+      },
+      {
+        "input": "1\n-8 2",
+        "output": "-6"
+      },
+      {
+        "input": "2\n2 4\n0 0",
+        "output": "0"
+      }
+    ],
+    "cppDescription": "1行目に正の整数 n、続く n 行に2個の整数が与えられます。整数のペアを配列に保存し、最後の行の2個の整数の合計を出力してください。"
+  },
+  {
+    "id": "p049",
+    "description": "1行目に正の整数 n、続く n 行に学生番号と点数（ともに整数）が与えられます。60点以上の学生番号を入力順に1行ずつ出力してください。該当者がいなければ何も出力しません。",
+    "lesson": "conditions",
+    "cppHint": "行の 2 列目を比較し、条件に合う場合は 1 列目を表示します。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int n, id, s;\n  cin >> n;\n  while (n--) {\n    cin >> id >> s;\n    if (s >= 60)\n      cout << id << endl;\n  }\n}",
+    "cases": [
+      {
+        "input": "4\n101 55\n102 80\n103 60\n104 40",
+        "output": "102\n103"
+      },
+      {
+        "input": "1\n12 59",
+        "output": ""
+      },
+      {
+        "input": "2\n7 60\n3 90",
+        "output": "7\n3"
+      }
+    ]
+  },
+  {
+    "id": "p050",
+    "description": "1行目に正の整数 n、続く n 行に2個の整数が与えられます。1番目の値の昇順、同じ場合は2番目の値の昇順に並べ、各行を空白区切りで出力してください。",
+    "lesson": "lists",
+    "cppHint": "pair は first が同じなら second で比較されます。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  vector<pair<int, int>> a(n);\n  for (auto &[x, y] : a)\n    cin >> x >> y;\n  sort(a.begin(), a.end());\n  for (auto [x, y] : a)\n    cout << x << \" \" << y << endl;\n}",
+    "cases": [
+      {
+        "input": "4\n2 9\n1 7\n2 3\n1 2",
+        "output": "1 2\n1 7\n2 3\n2 9"
+      },
+      {
+        "input": "1\n1 3",
+        "output": "1 3"
+      },
+      {
+        "input": "3\n0 1\n-1 2\n0 -1",
+        "output": "-1 2\n0 -1\n0 1"
+      }
+    ]
+  },
+  {
+    "id": "p051",
+    "description": "1行目に商品名と整数の価格、2行目にも別の商品名と整数の価格が与えられます。3行目の商品名の価格を出力してください。商品名に空白はなく、指定の商品は必ず存在します。",
+    "lesson": "dicts",
+    "cppHint": "商品名をキーとして価格を取得します。",
+    "cppSolution": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\nint main() {\n  map<string, int> d;\n  string s;\n  int v;\n  for (int i = 0; i < 2; i++) {\n    cin >> s >> v;\n    d[s] = v;\n  }\n  cin >> s;\n  cout << d.at(s);\n}",
+    "cases": [
+      {
+        "input": "apple 100\nbanana 200\nbanana",
+        "output": "200"
+      },
+      {
+        "input": "book 0\npen 4\nbook",
+        "output": "0"
+      },
+      {
+        "input": "a 5\nb 10\nb",
+        "output": "10"
+      }
+    ]
+  },
+  {
+    "id": "p052",
+    "description": "1行目に商品名と整数の価格、2行目に同じ商品名と変更後の整数の価格が与えられます。辞書に登録して価格を更新し、変更後の価格を出力してください。",
+    "lesson": "dicts",
+    "cppHint": "同じキーにもう一度代入します。",
+    "cppSolution": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\nint main() {\n  map<string, int> d;\n  string s;\n  int v;\n  for (int i = 0; i < 2; i++) {\n    cin >> s >> v;\n    d[s] = v;\n  }\n  cout << d[s];\n}",
+    "cases": [
+      {
+        "input": "apple 100\napple 180",
+        "output": "180"
+      },
+      {
+        "input": "pen 2\npen 7",
+        "output": "7"
+      },
+      {
+        "input": "bag 90\nbag 0",
+        "output": "0"
+      }
+    ],
+    "cppDescription": "1行目に商品名と整数の価格、2行目に同じ商品名と変更後の整数の価格が与えられます。連想配列に登録して価格を更新し、変更後の価格を出力してください。"
+  },
+  {
+    "id": "p053",
+    "description": "1行目に異なる2個の商品名が空白区切りで与えられます。2行目に商品名 q が与えられます。2個の商品を値1で辞書に登録し、q が登録済みなら Yes、そうでなければ No を出力してください。",
+    "lesson": "dicts",
+    "cppHint": "count は登録済みのキーなら 1 を返します。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\nint main() {\n  string a, b, q;\n  cin >> a >> b >> q;\n  map<string, int> d = {{a, 1}, {b, 1}};\n  cout << (d.count(q) ? \"Yes\" : \"No\");\n}",
+    "cases": [
+      {
+        "input": "apple banana\npear",
+        "output": "No"
+      },
+      {
+        "input": "a b\nb",
+        "output": "Yes"
+      },
+      {
+        "input": "apple tea\napple",
+        "output": "Yes"
+      }
+    ],
+    "cppDescription": "1行目に異なる2個の商品名が空白区切りで与えられます。2行目に商品名 q が与えられます。2個の商品を値1で連想配列に登録し、q が登録済みなら Yes、そうでなければ No を出力してください。"
+  },
+  {
+    "id": "p054",
+    "description": "1行目に異なる商品名が1個以上、空白区切りで与えられます。2行目に削除する商品名が与えられます。各商品を値1で辞書に登録し、指定された商品が存在すれば削除してください。残った商品の個数を出力してください。",
+    "lesson": "dicts",
+    "cppHint": "最初の行だけを getline で読み、istringstream に渡します。",
+    "cppSolution": "#include <iostream>\n#include <map>\n#include <sstream>\n#include <string>\nusing namespace std;\nint main() {\n  string line, s;\n  getline(cin, line);\n  istringstream in(line);\n  map<string, int> d;\n  while (in >> s)\n    d[s] = 1;\n  cin >> s;\n  d.erase(s);\n  cout << d.size();\n}",
+    "cases": [
+      {
+        "input": "apple banana pear\nbanana",
+        "output": "2"
+      },
+      {
+        "input": "a\na",
+        "output": "0"
+      },
+      {
+        "input": "x y\nz",
+        "output": "2"
+      }
+    ],
+    "cppDescription": "1行目に異なる商品名が1個以上、空白区切りで与えられます。2行目に削除する商品名が与えられます。各商品を値1で連想配列に登録し、指定された商品が存在すれば削除してください。残った商品の個数を出力してください。"
+  },
+  {
+    "id": "p055",
+    "description": "1行目に正の整数 n、続く n 行に ID、開始時刻、終了時刻が空白区切りで与えられます。ID はすべて異なります。最後の行に指定された ID が与えられます（必ず存在します）。その開始時刻と終了時刻を空白区切りで出力してください。",
+    "lesson": "dicts",
+    "cppHint": "時刻を文字列のペアとして保存します。",
+    "cppSolution": "#include <iostream>\n#include <map>\n#include <string>\n#include <utility>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  string id, a, b;\n  map<string, pair<string, string>> d;\n  while (n--) {\n    cin >> id >> a >> b;\n    d[id] = {a, b};\n  }\n  cin >> id;\n  cout << d[id].first << \" \" << d[id].second;\n}",
+    "cases": [
+      {
+        "input": "2\nr-01 09:00 10:00\nr-02 12:00 13:00\nr-02",
+        "output": "12:00 13:00"
+      },
+      {
+        "input": "1\na 08:00 09:10\na",
+        "output": "08:00 09:10"
+      },
+      {
+        "input": "2\nx 10:05 12:00\ny 09:00 09:20\nx",
+        "output": "10:05 12:00"
+      }
+    ]
+  },
+  {
+    "id": "p056",
+    "description": "1行目に正の整数 n、続く n 行に名前と整数の点数が与えられます。名前はすべて異なります。辞書に保存し、すべての名前を登録順に1行ずつ出力してください。",
+    "lesson": "dicts",
+    "cppHint": "map の走査はキー順なので、登録順を別の配列に保存します。",
+    "cppSolution": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\nint main() {\n  int n, v;\n  cin >> n;\n  map<string, int> d;\n  vector<string> keys;\n  string s;\n  while (n--) {\n    cin >> s >> v;\n    d[s] = v;\n    keys.push_back(s);\n  }\n  for (auto &k : keys)\n    cout << k << endl;\n}",
+    "cases": [
+      {
+        "input": "3\nA 50\nC 80\nB 60",
+        "output": "A\nC\nB"
+      },
+      {
+        "input": "1\nY 1",
+        "output": "Y"
+      },
+      {
+        "input": "2\nZ 10\nA 0",
+        "output": "Z\nA"
+      }
+    ],
+    "cppDescription": "1行目に正の整数 n、続く n 行に名前と整数の点数が与えられます。名前はすべて異なります。連想配列に保存し、すべての名前を登録順に1行ずつ出力してください。"
+  },
+  {
+    "id": "p057",
+    "description": "1行目に正の整数 n、続く n 行に商品名と整数の価格が与えられます。商品名はすべて異なります。辞書に保存した後、価格の合計を出力してください。",
+    "lesson": "dicts",
+    "cppHint": "各ペアの値を足します。",
+    "cppSolution": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\nint main() {\n  int n, v;\n  cin >> n;\n  map<string, int> d;\n  string s;\n  while (n--) {\n    cin >> s >> v;\n    d[s] = v;\n  }\n  long long sum = 0;\n  for (auto &item : d)\n    sum += item.second;\n  cout << sum;\n}",
+    "cases": [
+      {
+        "input": "3\npen 100\nbook 300\nbag 500",
+        "output": "900"
+      },
+      {
+        "input": "1\na 0",
+        "output": "0"
+      },
+      {
+        "input": "2\ntea 80\npen 200",
+        "output": "280"
+      }
+    ],
+    "cppDescription": "1行目に正の整数 n、続く n 行に商品名と整数の価格が与えられます。商品名はすべて異なります。連想配列に保存した後、価格の合計を出力してください。"
+  },
+  {
+    "id": "p058",
+    "description": "1行目に正の整数 n、続く n 行に名前と整数の点数が与えられます。名前はすべて異なります。辞書に保存した後、点数、名前の順に各行を出力してください。行は登録順です。",
+    "lesson": "dicts",
+    "cppHint": "登録順を配列で保ち、出力の順序だけ入れ替えます。",
+    "cppSolution": "#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\nint main() {\n  int n, v;\n  cin >> n;\n  map<string, int> d;\n  vector<string> keys;\n  string s;\n  while (n--) {\n    cin >> s >> v;\n    d[s] = v;\n    keys.push_back(s);\n  }\n  for (auto &k : keys)\n    cout << d[k] << \" \" << k << endl;\n}",
+    "cases": [
+      {
+        "input": "2\nA 70\nB 90",
+        "output": "70 A\n90 B"
+      },
+      {
+        "input": "1\nQ 0",
+        "output": "0 Q"
+      },
+      {
+        "input": "2\nZ 24\nA 42",
+        "output": "24 Z\n42 A"
+      }
+    ],
+    "cppDescription": "1行目に正の整数 n、続く n 行に名前と整数の点数が与えられます。名前はすべて異なります。連想配列に保存した後、点数、名前の順に各行を出力してください。行は登録順です。"
+  },
+  {
+    "id": "p059",
+    "description": "1行目に正の整数 n、続く n 行に ID、開始時刻、終了時刻が与えられます。ID はすべて異なります。辞書に保存し、終了時刻だけを登録順に1行ずつ出力してください。",
+    "lesson": "dicts",
+    "cppHint": "時刻をペアで保存し、終了時刻を second で取り出します。",
+    "cppSolution": "#include <iostream>\n#include <map>\n#include <string>\n#include <utility>\n#include <vector>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  string id, a, b;\n  map<string, pair<string, string>> d;\n  vector<string> keys;\n  while (n--) {\n    cin >> id >> a >> b;\n    d[id] = {a, b};\n    keys.push_back(id);\n  }\n  for (auto &k : keys)\n    cout << d[k].second << endl;\n}",
+    "cases": [
+      {
+        "input": "2\nr-01 08:00 09:00\nr-02 10:00 12:00",
+        "output": "09:00\n12:00"
+      },
+      {
+        "input": "1\nA 01:02 03:04",
+        "output": "03:04"
+      },
+      {
+        "input": "2\nZ 00:00 00:09\nA 12:00 14:14",
+        "output": "00:09\n14:14"
+      }
+    ],
+    "cppDescription": "1行目に正の整数 n、続く n 行に ID、開始時刻、終了時刻が与えられます。ID はすべて異なります。連想配列に保存し、終了時刻だけを登録順に1行ずつ出力してください。"
+  },
+  {
+    "id": "p060",
+    "description": "1行目に正の整数 n、続く n 行に名前と整数の購入金額が与えられます。同じ名前が複数回現れることがあります。名前ごとの合計金額を、名前の昇順で「名前 金額」と出力してください。",
+    "lesson": "dicts",
+    "cppHint": "同じ名前に += で加算すると、map の走査時に名前順で合計を取得できます。",
+    "cppSolution": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\nint main() {\n  int n, v;\n  cin >> n;\n  map<string, long long> d;\n  string s;\n  while (n--) {\n    cin >> s >> v;\n    d[s] += v;\n  }\n  for (auto &[k, x] : d)\n    cout << k << \" \" << x << endl;\n}",
+    "cases": [
+      {
+        "input": "4\nB 100\nA 200\nB 50\nA 20",
+        "output": "A 220\nB 150"
+      },
+      {
+        "input": "1\nX 3",
+        "output": "X 3"
+      },
+      {
+        "input": "3\nZ 1\nZ 2\nB 8",
+        "output": "B 8\nZ 3"
+      }
+    ]
+  },
+  {
+    "id": "p061",
+    "description": "1行目に正の整数 n、続く n 行に endpoint method id start end の5フィールドが空白区切りで与えられます。各行から method と id だけを取り出し、空白区切りで出力してください。",
+    "lesson": "types",
+    "cppHint": "必要のない項目も読み取って、次の行とずれないようにします。",
+    "cppSolution": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  string path, m, id, a, b;\n  while (n--) {\n    cin >> path >> m >> id >> a >> b;\n    cout << m << \" \" << id << endl;\n  }\n}",
+    "cases": [
+      {
+        "input": "2\n/reservations CREATE r-01 09:00 10:00\n/reservations DELETE r-01 - -",
+        "output": "CREATE r-01\nDELETE r-01"
+      },
+      {
+        "input": "1\n/x GET abc - -",
+        "output": "GET abc"
+      },
+      {
+        "input": "1\n/reservations UPDATE v 09:00 10:00",
+        "output": "UPDATE v"
+      }
+    ]
+  },
+  {
+    "id": "p062",
+    "description": "1行に1個以上の整数が与えられます。正の整数だけを新しいリストに保存し、元の順番で空白区切りで出力してください。正の数がなければ空行を出力してください。",
+    "lesson": "conditions",
+    "cppHint": "正の値だけを push_back します。",
+    "cppSolution": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n  int x;\n  vector<int> out;\n  while (cin >> x)\n    if (x > 0)\n      out.push_back(x);\n  for (int v : out)\n    cout << v << \" \";\n  cout << endl;\n}",
+    "cases": [
+      {
+        "input": "-2 3 0 8 -1",
+        "output": "3 8"
+      },
+      {
+        "input": "-5 0",
+        "output": ""
+      },
+      {
+        "input": "4 2 -1",
+        "output": "4 2"
+      }
+    ],
+    "cppDescription": "1行に1個以上の整数が与えられます。正の整数だけを新しい配列に保存し、元の順番で空白区切りで出力してください。正の数がなければ空行を出力してください。"
+  },
+  {
+    "id": "p063",
+    "description": "1行目に正の整数 n、続く n 行に整数の開始値と終了値が与えられます（開始値 ≤ 終了値）。区間を二次元リストに保存し、各区間の長さ（終了値 − 開始値）を新しいリストに入れて空白区切りで出力してください。",
+    "lesson": "lists",
+    "cppHint": "終了から開始を引いた値を配列に追加します。",
+    "cppSolution": "#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  vector<pair<int, int>> a(n);\n  for (auto &[x, y] : a)\n    cin >> x >> y;\n  vector<int> d;\n  for (auto [x, y] : a)\n    d.push_back(y - x);\n  for (int x : d)\n    cout << x << \" \";\n}",
+    "cases": [
+      {
+        "input": "3\n1 4\n6 10\n9 9",
+        "output": "3 4 0"
+      },
+      {
+        "input": "1\n-3 5",
+        "output": "8"
+      },
+      {
+        "input": "2\n0 0\n4 8",
+        "output": "0 4"
+      }
+    ],
+    "cppDescription": "1行目に正の整数 n、続く n 行に整数の開始値と終了値が与えられます（開始値 ≤ 終了値）。区間を整数のペアを配列に保存し、各区間の長さ（終了値 − 開始値）を新しい配列に入れて空白区切りで出力してください。"
+  },
+  {
+    "id": "p064",
+    "description": "1行目に正の整数 n、続く n 行に endpoint method id start end が与えられます。endpoint が /reservations の行だけを対象とし、その id を入力順に1行ずつ出力してください。該当する行がなければ何も出力しません。",
+    "lesson": "conditions",
+    "cppHint": "文字列を == で比較します。",
+    "cppSolution": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  string path, m, id, a, b;\n  while (n--) {\n    cin >> path >> m >> id >> a >> b;\n    if (path == \"/reservations\")\n      cout << id << endl;\n  }\n}",
+    "cases": [
+      {
+        "input": "3\n/users CREATE u-01 - -\n/reservations CREATE r-01 09:00 10:00\n/reservations DELETE r-02 - -",
+        "output": "r-01\nr-02"
+      },
+      {
+        "input": "1\n/x GET abc - -",
+        "output": ""
+      },
+      {
+        "input": "1\n/reservations UPDATE b 02:00 03:00",
+        "output": "b"
+      }
+    ]
+  },
+  {
+    "id": "p065",
+    "description": "1行目に正の整数 n、続く n 行に整数の開始値と終了値が与えられます（開始値 < 終了値）。各区間を [開始値, 1] と [終了値, -1] の2つのイベントに変換し、区間の入力順に、各イベントを1行ずつ空白区切りで出力してください。",
+    "lesson": "loops",
+    "cppHint": "一つの区間につき 2 行を表示します。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int n, x, y;\n  cin >> n;\n  while (n--) {\n    cin >> x >> y;\n    cout << x << \" 1\" << endl << y << \" -1\" << endl;\n  }\n}",
+    "cases": [
+      {
+        "input": "2\n1 5\n2 4",
+        "output": "1 1\n5 -1\n2 1\n4 -1"
+      },
+      {
+        "input": "1\n0 2",
+        "output": "0 1\n2 -1"
+      },
+      {
+        "input": "2\n2 6\n1 6",
+        "output": "2 1\n6 -1\n1 1\n6 -1"
+      }
+    ]
+  },
+  {
+    "id": "p066",
+    "description": "1行目に正の整数 n、続く n 行に整数の時刻と変化量（1 または -1）が与えられます。時刻の昇順に並べ、同時刻では -1 を先に出力してください。各行を空白区切りで出力します。",
+    "lesson": "tests",
+    "cppHint": "pair の昇順では時刻が同じとき -1 が 1 より先になります。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  vector<pair<int, int>> e(n);\n  for (auto &[t, d] : e)\n    cin >> t >> d;\n  sort(e.begin(), e.end());\n  for (auto [t, d] : e)\n    cout << t << \" \" << d << endl;\n}",
+    "cases": [
+      {
+        "input": "4\n3 1\n1 1\n3 -1\n5 -1",
+        "output": "1 1\n3 -1\n3 1\n5 -1"
+      },
+      {
+        "input": "2\n2 1\n2 -1",
+        "output": "2 -1\n2 1"
+      },
+      {
+        "input": "2\n4 -1\n2 1",
+        "output": "2 1\n4 -1"
+      }
+    ]
+  },
+  {
+    "id": "p067",
+    "description": "1行に時刻順の変化量（1 または -1）が1個以上与えられます。初期状態は0室で、1は利用開始、-1は利用終了です。利用中の部屋数は負にならないとします。利用中の部屋数の最大値を出力してください。",
+    "lesson": "loops",
+    "cppHint": "変化量を累積し、これまでの最大値を更新します。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main() {\n  int x, s = 0, b = 0;\n  while (cin >> x) {\n    s += x;\n    b = max(s, b);\n  }\n  cout << b;\n}",
+    "cases": [
+      {
+        "input": "1 1 -1 1 1 -1 -1 -1",
+        "output": "3"
+      },
+      {
+        "input": "1 -1 1 -1",
+        "output": "1"
+      },
+      {
+        "input": "1 1 1 1",
+        "output": "4"
+      }
+    ]
+  },
+  {
+    "id": "p068",
+    "description": "1行目に0以上の整数 n、続く n 行に操作と ID が空白区切りで与えられます。CREATE は ID を登録（同じ ID は未登録）、DELETE は登録済みの ID を削除します。辞書を使い、最終的に残った ID を昇順に1行ずつ出力してください。0件なら何も出力しません。",
+    "lesson": "dicts",
+    "cppHint": "CREATE で追加し、DELETE で erase を使います。",
+    "cppSolution": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  map<string, int> d;\n  string m, id;\n  while (n--) {\n    cin >> m >> id;\n    if (m == \"CREATE\")\n      d[id] = 1;\n    else\n      d.erase(id);\n  }\n  for (auto &x : d)\n    cout << x.first << endl;\n}",
+    "cases": [
+      {
+        "input": "5\nCREATE r-03\nCREATE r-01\nDELETE r-03\nCREATE r-02\nDELETE r-01",
+        "output": "r-02"
+      },
+      {
+        "input": "0",
+        "output": ""
+      },
+      {
+        "input": "2\nCREATE z\nCREATE a",
+        "output": "a\nz"
+      }
+    ]
+  },
+  {
+    "id": "p069",
+    "description": "1行目に0以上の整数 n、続く n 行に method id start end が与えられます。CREATE は未登録の ID を追加、UPDATE は既存 ID の時刻を更新、DELETE は既存 ID を削除します（時刻は - -）。最後に残った予約を ID の昇順で「id start end」と1行ずつ出力してください。0件なら何も出力しません。",
+    "lesson": "dicts",
+    "cppHint": "登録、上書き、削除を同じ map で管理できます。",
+    "cppSolution": "#include <iostream>\n#include <map>\n#include <string>\n#include <utility>\nusing namespace std;\nint main() {\n  int n;\n  cin >> n;\n  map<string, pair<string, string>> d;\n  string m, id, a, b;\n  while (n--) {\n    cin >> m >> id >> a >> b;\n    if (m == \"DELETE\")\n      d.erase(id);\n    else\n      d[id] = {a, b};\n  }\n  for (auto &[k, v] : d)\n    cout << k << \" \" << v.first << \" \" << v.second << endl;\n}",
+    "cases": [
+      {
+        "input": "4\nCREATE r-01 09:00 10:00\nCREATE r-02 10:00 11:00\nUPDATE r-01 12:00 13:00\nDELETE r-02 - -",
+        "output": "r-01 12:00 13:00"
+      },
+      {
+        "input": "0",
+        "output": ""
+      },
+      {
+        "input": "2\nCREATE x 01:00 02:00\nUPDATE x 02:00 03:00",
+        "output": "x 02:00 03:00"
+      }
+    ]
+  },
+  {
+    "id": "p070",
+    "description": "1行目に0以上の整数 n、続く n 行に各予約の整数の開始時刻と終了時刻が与えられます（開始 < 終了）。終了と同時に次の予約を開始できます。すべての予約に必要な会議室の最小数を出力してください。予約の変更や削除はありません。",
+    "lesson": "tests",
+    "cppHint": "開始を +1、終了を -1 に変換し、同時刻では終了を優先します。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\nint main() {\n  int n, x, y;\n  cin >> n;\n  vector<pair<int, int>> e;\n  while (n--) {\n    cin >> x >> y;\n    e.push_back({x, 1});\n    e.push_back({y, -1});\n  }\n  sort(e.begin(), e.end());\n  int s = 0, b = 0;\n  for (auto [t, d] : e) {\n    s += d;\n    b = max(b, s);\n  }\n  cout << b;\n}",
+    "cases": [
+      {
+        "input": "4\n1 5\n2 4\n3 6\n6 8",
+        "output": "3"
+      },
+      {
+        "input": "0",
+        "output": "0"
+      },
+      {
+        "input": "3\n0 1\n1 2\n2 3",
+        "output": "1"
+      }
+    ]
+  },
+  {
+    "id": "p071",
+    "title": "購買のレシート",
+    "description": "整数 a と b がこの順に空白区切りで与えられます。単価 a 円の商品を b 個購入したときの代金を出力してください。",
+    "solution": "a,b=map(int,input().split())\nprint(a*b)",
+    "category": "購買のレシート",
+    "level": "基礎",
+    "hint": "単価と個数を掛けます。",
+    "lesson": "types",
+    "cppHint": "単価と個数を掛けます。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long a, b;\n  cin >> a >> b;\n  cout << (a * b);\n}",
+    "cases": [
+      {
+        "input": "120 2",
+        "output": "240"
+      },
+      {
+        "input": "35 4",
+        "output": "140"
+      },
+      {
+        "input": "200 0",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "id": "p072",
+    "title": "時刻を分に直す",
+    "description": "整数 a と b がこの順に空白区切りで与えられます。0 時から a 時 b 分までの経過分数を出力してください。",
+    "solution": "a,b=map(int,input().split())\nprint(a*60+b)",
+    "category": "時刻を分に直す",
+    "level": "基礎",
+    "hint": "1 時間は 60 分です。",
+    "lesson": "types",
+    "cppHint": "1 時間は 60 分です。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long a, b;\n  cin >> a >> b;\n  cout << (a * 60 + b);\n}",
+    "cases": [
+      {
+        "input": "2 15",
+        "output": "135"
+      },
+      {
+        "input": "0 59",
+        "output": "59"
+      },
+      {
+        "input": "23 0",
+        "output": "1380"
+      }
+    ]
+  },
+  {
+    "id": "p073",
+    "title": "一の位を取得",
+    "description": "整数 n が与えられます。n は 0 以上です。一の位の数字を出力してください。",
+    "solution": "n=int(input())\nprint(n%10)",
+    "category": "一の位を取得",
+    "level": "基礎",
+    "hint": "10 で割った余りを調べます。",
+    "lesson": "types",
+    "cppHint": "10 で割った余りを調べます。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long n;\n  cin >> n;\n  cout << (n % 10);\n}",
+    "cases": [
+      {
+        "input": "47",
+        "output": "7"
+      },
+      {
+        "input": "0",
+        "output": "0"
+      },
+      {
+        "input": "139",
+        "output": "9"
+      }
+    ]
+  },
+  {
+    "id": "p074",
+    "title": "小銭をまとめる",
+    "description": "整数 n が与えられます。n 円（0 以上）を 100 円玉と 1 円玉で用意します。100 円玉の最大枚数と残りの 1 円玉の枚数を空白区切りで出力してください。",
+    "solution": "n=int(input())\nprint(n//100,n%100)",
+    "category": "小銭をまとめる",
+    "level": "基礎",
+    "hint": "商と余りを両方使います。",
+    "lesson": "types",
+    "cppHint": "商と余りを両方使います。",
+    "cppSolution": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  long long n;\n  cin >> n;\n  cout << (to_string(n / 100) + \" \" + to_string(n % 100));\n}",
+    "cases": [
+      {
+        "input": "287",
+        "output": "2 87"
+      },
+      {
+        "input": "300",
+        "output": "3 0"
+      },
+      {
+        "input": "8",
+        "output": "0 8"
+      }
+    ]
+  },
+  {
+    "id": "p075",
+    "title": "名前の表示",
+    "description": "姓と名が半角英字で 1 行に空白区切りで与えられます。名、姓の順で空白区切りで出力してください。",
+    "solution": "a,b=input().split()\nprint(b,a)",
+    "category": "名前の表示",
+    "level": "基礎",
+    "hint": "二つの文字列を別々の変数に入れます。",
+    "lesson": "types",
+    "cppHint": "二つの文字列を別々の変数に入れます。",
+    "cppSolution": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  string a, b;\n  cin >> a >> b;\n  cout << b << \" \" << a;\n}",
+    "cases": [
+      {
+        "input": "Sato Yui",
+        "output": "Yui Sato"
+      },
+      {
+        "input": "Li Mei",
+        "output": "Mei Li"
+      },
+      {
+        "input": "Smith Jo",
+        "output": "Jo Smith"
+      }
+    ]
+  },
+  {
+    "id": "p076",
+    "title": "合否を判定",
+    "description": "整数 n が与えられます。n 点が 60 点以上なら Pass、それ以外は Retry を出力してください。",
+    "solution": "n=int(input())\nprint(\"Pass\" if n>=60 else \"Retry\")",
+    "category": "合否を判定",
+    "level": "基礎",
+    "hint": "60 点ちょうども合格です。",
+    "lesson": "conditions",
+    "cppHint": "60 点ちょうども合格です。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long n;\n  cin >> n;\n  cout << (n >= 60 ? \"Pass\" : \"Retry\");\n}",
+    "cases": [
+      {
+        "input": "75",
+        "output": "Pass"
+      },
+      {
+        "input": "59",
+        "output": "Retry"
+      },
+      {
+        "input": "60",
+        "output": "Pass"
+      }
+    ]
+  },
+  {
+    "id": "p077",
+    "title": "残りの在庫",
+    "description": "整数 a と b がこの順に空白区切りで与えられます。在庫 a 個から b 個注文されました。不足する場合は 0 とし、残った個数を出力してください。",
+    "solution": "a,b=map(int,input().split())\nprint(max(0,a-b))",
+    "category": "残りの在庫",
+    "level": "基礎",
+    "hint": "0 と差の大きい方を使います。",
+    "lesson": "conditions",
+    "cppHint": "0 と差の大きい方を使います。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main() {\n  long long a, b;\n  cin >> a >> b;\n  cout << (max(0LL, a - b));\n}",
+    "cases": [
+      {
+        "input": "7 2",
+        "output": "5"
+      },
+      {
+        "input": "3 8",
+        "output": "0"
+      },
+      {
+        "input": "2 2",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "id": "p078",
+    "title": "図書館の営業時間",
+    "description": "整数 n が与えられます。時刻 n が 9 時以上 18 時未満なら Open、その他は Closed を出力してください。",
+    "solution": "n=int(input())\nprint(\"Open\" if 9<=n<18 else \"Closed\")",
+    "category": "図書館の営業時間",
+    "level": "基礎",
+    "hint": "開館時刻は含み、閉館時刻は含みません。",
+    "lesson": "conditions",
+    "cppHint": "開館時刻は含み、閉館時刻は含みません。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long n;\n  cin >> n;\n  cout << (9 <= n && n < 18 ? \"Open\" : \"Closed\");\n}",
+    "cases": [
+      {
+        "input": "12",
+        "output": "Open"
+      },
+      {
+        "input": "9",
+        "output": "Open"
+      },
+      {
+        "input": "18",
+        "output": "Closed"
+      }
+    ]
+  },
+  {
+    "id": "p079",
+    "title": "二科目の合格",
+    "description": "整数 a と b がこの順に空白区切りで与えられます。両方とも 60 点以上なら Yes、そうでなければ No を出力してください。",
+    "solution": "a,b=map(int,input().split())\nprint(\"Yes\" if min(a,b)>=60 else \"No\")",
+    "category": "二科目の合格",
+    "level": "基礎",
+    "hint": "二つの条件を同時に満たすか確認します。",
+    "lesson": "conditions",
+    "cppHint": "二つの条件を同時に満たすか確認します。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main() {\n  long long a, b;\n  cin >> a >> b;\n  cout << (min(a, b) >= 60 ? \"Yes\" : \"No\");\n}",
+    "cases": [
+      {
+        "input": "65 87",
+        "output": "Yes"
+      },
+      {
+        "input": "55 100",
+        "output": "No"
+      },
+      {
+        "input": "60 60",
+        "output": "Yes"
+      }
+    ]
+  },
+  {
+    "id": "p080",
+    "title": "駅間の距離",
+    "description": "整数 a と b がこの順に空白区切りで与えられます。一直線上にある二駅の位置 a、b の距離を出力してください。",
+    "solution": "a,b=map(int,input().split())\nprint(abs(a-b))",
+    "category": "駅間の距離",
+    "level": "基礎",
+    "hint": "差の絶対値を使います。",
+    "lesson": "functions",
+    "cppHint": "差の絶対値を使います。",
+    "cppSolution": "#include <cstdlib>\n#include <iostream>\nusing namespace std;\nint main() {\n  long long a, b;\n  cin >> a >> b;\n  cout << (abs(a - b));\n}",
+    "cases": [
+      {
+        "input": "3 10",
+        "output": "7"
+      },
+      {
+        "input": "-5 7",
+        "output": "12"
+      },
+      {
+        "input": "4 4",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "id": "p081",
+    "title": "バスの必要台数",
+    "description": "整数 n が与えられます。n は 0 以上の人数です。定員 40 人のバスが最低何台必要か出力してください。",
+    "solution": "n=int(input())\nprint((n+39)//40)",
+    "category": "バスの必要台数",
+    "level": "基礎",
+    "hint": "39 を足してから整数除算すると切り上げられます。",
+    "lesson": "functions",
+    "cppHint": "39 を足してから整数除算すると切り上げられます。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long n;\n  cin >> n;\n  cout << ((n + 39) / 40);\n}",
+    "cases": [
+      {
+        "input": "81",
+        "output": "3"
+      },
+      {
+        "input": "40",
+        "output": "1"
+      },
+      {
+        "input": "0",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "id": "p082",
+    "title": "長方形の周の長さ",
+    "description": "整数 a と b がこの順に空白区切りで与えられます。縦 a、横 b の長方形の周の長さを出力してください。",
+    "solution": "a,b=map(int,input().split())\nprint(2*(a+b))",
+    "category": "長方形の周の長さ",
+    "level": "基礎",
+    "hint": "縦と横はそれぞれ 2 辺です。",
+    "lesson": "functions",
+    "cppHint": "縦と横はそれぞれ 2 辺です。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long a, b;\n  cin >> a >> b;\n  cout << (2 * (a + b));\n}",
+    "cases": [
+      {
+        "input": "4 5",
+        "output": "18"
+      },
+      {
+        "input": "3 3",
+        "output": "12"
+      },
+      {
+        "input": "100 1",
+        "output": "202"
+      }
+    ]
+  },
+  {
+    "id": "p083",
+    "title": "三角数の計算",
+    "description": "整数 n が与えられます。0 以上の n に対し、1 から n までの和を求めてください。",
+    "solution": "n=int(input())\nprint(n*(n+1)//2)",
+    "category": "三角数の計算",
+    "level": "基礎",
+    "hint": "最初と最後を組にして考えます。",
+    "lesson": "functions",
+    "cppHint": "最初と最後を組にして考えます。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long n;\n  cin >> n;\n  cout << (n * (n + 1) / 2);\n}",
+    "cases": [
+      {
+        "input": "6",
+        "output": "21"
+      },
+      {
+        "input": "0",
+        "output": "0"
+      },
+      {
+        "input": "1000",
+        "output": "500500"
+      }
+    ]
+  },
+  {
+    "id": "p084",
+    "title": "最小公倍数",
+    "description": "整数 a と b がこの順に空白区切りで与えられます。a と b は正です。最小公倍数を出力してください。",
+    "solution": "from math import lcm\na,b=map(int,input().split())\nprint(lcm(a,b))",
+    "category": "最小公倍数",
+    "level": "基礎",
+    "hint": "最大公約数で割ってから掛けます。",
+    "lesson": "functions",
+    "cppHint": "最大公約数で割ってから掛けます。",
+    "cppSolution": "#include <iostream>\n#include <numeric>\nusing namespace std;\nint main() {\n  long long a, b;\n  cin >> a >> b;\n  cout << lcm(a, b);\n}",
+    "cases": [
+      {
+        "input": "6 8",
+        "output": "24"
+      },
+      {
+        "input": "7 3",
+        "output": "21"
+      },
+      {
+        "input": "9 9",
+        "output": "9"
+      }
+    ]
+  },
+  {
+    "id": "p085",
+    "title": "平方数の判定",
+    "description": "整数 n が与えられます。n は 0 以上 100 万以下です。整数の二乗なら Yes、それ以外は No を出力してください。",
+    "solution": "n=int(input())\nprint(\"Yes\" if int(n**0.5)**2==n else \"No\")",
+    "category": "平方数の判定",
+    "level": "基礎",
+    "hint": "平方根の整数部分を二乗して比較します。",
+    "lesson": "functions",
+    "cppHint": "平方根の整数部分を二乗して比較します。",
+    "cppSolution": "#include <cmath>\n#include <iostream>\nusing namespace std;\nint main() {\n  long long n;\n  cin >> n;\n  cout << ((long long)sqrt(n) * (long long)sqrt(n) == n\n               ? \"Yes\"\n               : \"No\");\n}",
+    "cases": [
+      {
+        "input": "36",
+        "output": "Yes"
+      },
+      {
+        "input": "15",
+        "output": "No"
+      },
+      {
+        "input": "0",
+        "output": "Yes"
+      }
+    ]
+  },
+  {
+    "id": "p086",
+    "title": "秒を分と秒にする",
+    "description": "整数 n が与えられます。n は 0 以上の秒数です。分と残りの秒を空白区切りで出力してください。",
+    "solution": "n=int(input())\nprint(n//60,n%60)",
+    "category": "秒を分と秒にする",
+    "level": "基礎",
+    "hint": "1 分は 60 秒です。",
+    "lesson": "functions",
+    "cppHint": "1 分は 60 秒です。",
+    "cppSolution": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  long long n;\n  cin >> n;\n  cout << (to_string(n / 60) + \" \" + to_string(n % 60));\n}",
+    "cases": [
+      {
+        "input": "95",
+        "output": "1 35"
+      },
+      {
+        "input": "60",
+        "output": "1 0"
+      },
+      {
+        "input": "7",
+        "output": "0 7"
+      }
+    ]
+  },
+  {
+    "id": "p087",
+    "title": "オンライン注文の送料",
+    "description": "整数 n が与えられます。購入金額 n 円が 3000 円以上なら 0、それ以外は 300 を出力してください。",
+    "solution": "n=int(input())\nprint(0 if n>=3000 else 300)",
+    "category": "オンライン注文の送料",
+    "level": "基礎",
+    "hint": "ちょうど 3000 円での動作を確認します。",
+    "lesson": "tests",
+    "cppHint": "ちょうど 3000 円での動作を確認します。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long n;\n  cin >> n;\n  cout << (n >= 3000 ? 0 : 300);\n}",
+    "cases": [
+      {
+        "input": "1500",
+        "output": "300"
+      },
+      {
+        "input": "3000",
+        "output": "0"
+      },
+      {
+        "input": "4200",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "id": "p088",
+    "title": "うるう年のテスト",
+    "description": "整数 n が与えられます。西暦 n 年（1 以上）がうるう年なら Yes、平年なら No を出力してください。",
+    "solution": "n=int(input())\nprint(\"Yes\" if n%400==0 or (n%4==0 and n%100!=0) else \"No\")",
+    "category": "うるう年のテスト",
+    "level": "基礎",
+    "hint": "4 の倍数が基本です。100 の倍数なら 400 の倍数の場合のみうるう年です。",
+    "lesson": "tests",
+    "cppHint": "4 の倍数が基本です。100 の倍数なら 400 の倍数の場合のみうるう年です。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long n;\n  cin >> n;\n  cout << (n % 400 == 0 || (n % 4 == 0 && n % 100 != 0)\n               ? \"Yes\"\n               : \"No\");\n}",
+    "cases": [
+      {
+        "input": "2024",
+        "output": "Yes"
+      },
+      {
+        "input": "1900",
+        "output": "No"
+      },
+      {
+        "input": "2000",
+        "output": "Yes"
+      }
+    ]
+  },
+  {
+    "id": "p089",
+    "title": "日付をまたぐ時計",
+    "description": "整数 a と b がこの順に空白区切りで与えられます。a 時から b 時間後の時刻を 0～23 の整数で出力してください。a と b は 0 以上です。",
+    "solution": "a,b=map(int,input().split())\nprint((a+b)%24)",
+    "category": "日付をまたぐ時計",
+    "level": "基礎",
+    "hint": "24 で割った余りを使います。",
+    "lesson": "tests",
+    "cppHint": "24 で割った余りを使います。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long a, b;\n  cin >> a >> b;\n  cout << ((a + b) % 24);\n}",
+    "cases": [
+      {
+        "input": "22 5",
+        "output": "3"
+      },
+      {
+        "input": "0 24",
+        "output": "0"
+      },
+      {
+        "input": "8 1",
+        "output": "9"
+      }
+    ]
+  },
+  {
+    "id": "p090",
+    "title": "得点の補正",
+    "description": "整数 n が与えられます。負なら 0、100 超なら 100、それ以外なら元の値を出力してください。",
+    "solution": "n=int(input())\nprint(min(100,max(0,n)))",
+    "category": "得点の補正",
+    "level": "基礎",
+    "hint": "上下の境界を順番に適用します。",
+    "lesson": "tests",
+    "cppHint": "上下の境界を順番に適用します。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main() {\n  long long n;\n  cin >> n;\n  cout << (clamp(n, 0LL, 100LL));\n}",
+    "cases": [
+      {
+        "input": "-2",
+        "output": "0"
+      },
+      {
+        "input": "75",
+        "output": "75"
+      },
+      {
+        "input": "101",
+        "output": "100"
+      }
+    ]
+  },
+  {
+    "id": "p091",
+    "title": "安全な整数除算",
+    "description": "整数 a と b がこの順に空白区切りで与えられます。a と b は 0 以上です。a を b で割った整数の商を、b が 0 なら Error を出力してください。",
+    "solution": "a,b=map(int,input().split())\nprint(a//b if b else \"Error\")",
+    "category": "安全な整数除算",
+    "level": "基礎",
+    "hint": "割る前に分母を調べましょう。",
+    "lesson": "tests",
+    "cppHint": "割る前に分母を調べましょう。",
+    "cppSolution": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  long long a, b;\n  cin >> a >> b;\n  cout << (b ? to_string(a / b) : \"Error\");\n}",
+    "cases": [
+      {
+        "input": "7 2",
+        "output": "3"
+      },
+      {
+        "input": "0 3",
+        "output": "0"
+      },
+      {
+        "input": "5 0",
+        "output": "Error"
+      }
+    ]
+  },
+  {
+    "id": "p092",
+    "title": "要素の積",
+    "description": "1 行に 1 個以上の整数が空白区切りで与えられます。すべての数の積を出力してください。",
+    "solution": "a=list(map(int,input().split()))\np=1\nfor x in a:\n    p*=x\nprint(p)",
+    "category": "要素の積",
+    "level": "基礎",
+    "hint": "積の初期値は 1 です。",
+    "lesson": "loops",
+    "cppHint": "積の初期値は 1 です。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long p = 1, x;\n  while (cin >> x)\n    p *= x;\n  cout << p;\n}",
+    "cases": [
+      {
+        "input": "2 3 4",
+        "output": "24"
+      },
+      {
+        "input": "0 4 7",
+        "output": "0"
+      },
+      {
+        "input": "-5 2",
+        "output": "-10"
+      }
+    ]
+  },
+  {
+    "id": "p093",
+    "title": "移動距離の累計",
+    "description": "1 行に 1 個以上の整数が空白区切りで与えられます。各数は向きのある移動量です。絶対値の合計を出力してください。",
+    "solution": "a=list(map(int,input().split()))\nprint(sum(abs(x) for x in a))",
+    "category": "移動距離の累計",
+    "level": "基礎",
+    "hint": "移動ごとに絶対値を求めます。",
+    "lesson": "loops",
+    "cppHint": "移動ごとに絶対値を求めます。",
+    "cppSolution": "#include <cstdlib>\n#include <iostream>\nusing namespace std;\nint main() {\n  long long s = 0, x;\n  while (cin >> x)\n    s += abs(x);\n  cout << s;\n}",
+    "cases": [
+      {
+        "input": "-2 5 -1",
+        "output": "8"
+      },
+      {
+        "input": "0",
+        "output": "0"
+      },
+      {
+        "input": "3 -3",
+        "output": "6"
+      }
+    ]
+  },
+  {
+    "id": "p094",
+    "title": "ゼロの個数",
+    "description": "1 行に 1 個以上の整数が空白区切りで与えられます。値がちょうど 0 の要素の個数を出力してください。",
+    "solution": "a=list(map(int,input().split()))\nprint(a.count(0))",
+    "category": "ゼロの個数",
+    "level": "基礎",
+    "hint": "負の数は数えません。",
+    "lesson": "loops",
+    "cppHint": "負の数は数えません。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int n = 0, x;\n  while (cin >> x)\n    n += x == 0;\n  cout << n;\n}",
+    "cases": [
+      {
+        "input": "0 1 0 0",
+        "output": "3"
+      },
+      {
+        "input": "-3 2",
+        "output": "0"
+      },
+      {
+        "input": "0",
+        "output": "1"
+      }
+    ]
+  },
+  {
+    "id": "p095",
+    "title": "二乗の和",
+    "description": "1 行に 1 個以上の整数が空白区切りで与えられます。各数を二乗した値の合計を出力してください。",
+    "solution": "a=list(map(int,input().split()))\nprint(sum(x*x for x in a))",
+    "category": "二乗の和",
+    "level": "基礎",
+    "hint": "個別に掛け算してから足します。",
+    "lesson": "loops",
+    "cppHint": "個別に掛け算してから足します。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  long long s = 0, x;\n  while (cin >> x)\n    s += x * x;\n  cout << s;\n}",
+    "cases": [
+      {
+        "input": "3 4",
+        "output": "25"
+      },
+      {
+        "input": "-2 3 0",
+        "output": "13"
+      },
+      {
+        "input": "1",
+        "output": "1"
+      }
+    ]
+  },
+  {
+    "id": "p096",
+    "title": "先頭と末尾の和",
+    "description": "1 行に 1 個以上の整数が空白区切りで与えられます。先頭と末尾の和を出力してください。1 個の場合は同じ値を 2 回足します。",
+    "solution": "a=list(map(int,input().split()))\nprint(a[0]+a[-1])",
+    "category": "先頭と末尾の和",
+    "level": "基礎",
+    "hint": "先頭と末尾を別々に参照します。",
+    "lesson": "lists",
+    "cppHint": "先頭と末尾を別々に参照します。",
+    "cppSolution": "#include <iostream>\nusing namespace std;\nint main() {\n  int first, x, last;\n  cin >> first;\n  last = first;\n  while (cin >> x)\n    last = x;\n  cout << first + last;\n}",
+    "cases": [
+      {
+        "input": "2 4 7",
+        "output": "9"
+      },
+      {
+        "input": "8",
+        "output": "16"
+      },
+      {
+        "input": "-1 0 1",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "id": "p097",
+    "title": "値の幅",
+    "description": "1 行に 1 個以上の整数が空白区切りで与えられます。最大値と最小値の差を出力してください。",
+    "solution": "a=list(map(int,input().split()))\nprint(max(a)-min(a))",
+    "category": "値の幅",
+    "level": "基礎",
+    "hint": "二つの端の値を記録します。",
+    "lesson": "lists",
+    "cppHint": "二つの端の値を記録します。",
+    "cppSolution": "#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main() {\n  int l, r, x;\n  cin >> l;\n  r = l;\n  while (cin >> x) {\n    l = min(l, x);\n    r = max(r, x);\n  }\n  cout << r - l;\n}",
+    "cases": [
+      {
+        "input": "9 -1 5",
+        "output": "10"
+      },
+      {
+        "input": "7",
+        "output": "0"
+      },
+      {
+        "input": "2 2 8 1",
+        "output": "7"
+      }
+    ]
+  },
+  {
+    "id": "p098",
+    "title": "異なる文字の種類",
+    "description": "小文字の英字だけからなる空でない文字列の、異なる文字の種類数を出力してください。",
+    "solution": "print(len(set(input())))",
+    "category": "異なる文字の種類",
+    "level": "基礎",
+    "hint": "集合に入れると重複を除けます。",
+    "lesson": "dicts",
+    "cppHint": "集合に入れると重複を除けます。",
+    "cppSolution": "#include <iostream>\n#include <set>\n#include <string>\nusing namespace std;\nint main() {\n  string s;\n  cin >> s;\n  set<char> letters(s.begin(), s.end());\n  cout << letters.size();\n}",
+    "cases": [
+      {
+        "input": "apple",
+        "output": "4"
+      },
+      {
+        "input": "aaaa",
+        "output": "1"
+      },
+      {
+        "input": "abc",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": "p099",
+    "title": "学籍番号を結合",
+    "description": "半角英字の学科コードと半角数字の番号が空白区切りで与えられます。間にハイフンを入れて表示してください。先頭の 0 を残します。",
+    "solution": "a,b=input().split()\nprint(a+\"-\"+b)",
+    "category": "学籍番号を結合",
+    "level": "基礎",
+    "hint": "番号も文字列で受け取ります。",
+    "lesson": "types",
+    "cppHint": "番号も文字列で受け取ります。",
+    "cppSolution": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  string a, b;\n  cin >> a >> b;\n  cout << a << \"-\" << b;\n}",
+    "cases": [
+      {
+        "input": "IT 007",
+        "output": "IT-007"
+      },
+      {
+        "input": "AB 0",
+        "output": "AB-0"
+      },
+      {
+        "input": "CS 121",
+        "output": "CS-121"
+      }
+    ]
+  },
+  {
+    "id": "p100",
+    "title": "先頭の文字を読む",
+    "description": "空でない英単語が与えられます。最初の 1 文字を出力してください。",
+    "solution": "s=input()\nprint(s[0])",
+    "category": "先頭の文字を読む",
+    "level": "基礎",
+    "hint": "添字は 0 から始まります。",
+    "lesson": "types",
+    "cppHint": "添字は 0 から始まります。",
+    "cppSolution": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  string s;\n  cin >> s;\n  cout << s[0];\n}",
+    "cases": [
+      {
+        "input": "cat",
+        "output": "c"
+      },
+      {
+        "input": "Python",
+        "output": "P"
+      },
+      {
+        "input": "a",
+        "output": "a"
+      }
+    ]
+  }
+]

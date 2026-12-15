@@ -1,0 +1,2964 @@
+{
+  "cpp": [
+    {
+      "id": "cpp-types-1",
+      "title": "売店の合計金額",
+      "lesson": "types",
+      "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n  string price = \"120\";\n  cout << (stoi(price) * 2);\n}",
+      "why": "文字列を数値として計算するときは、先に整数に変換します。 実行結果は「240」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "文字列の連結と足し算を区別しましょう。",
+      "choices": [
+        "122",
+        "120120",
+        "240"
+      ],
+      "output": "240",
+      "answer": 2
+    },
+    {
+      "id": "cpp-types-2",
+      "title": "ふたりで分けた残り",
+      "lesson": "types",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int n = 17;\n  cout << (n % 2);\n}",
+      "why": "整数の商と余りは別の値です。% は余りを求めます。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "34",
+        "1",
+        "8"
+      ],
+      "output": "1",
+      "answer": 1
+    },
+    {
+      "id": "cpp-types-3",
+      "title": "文字列をつなぐ",
+      "lesson": "types",
+      "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n  string a = \"2\", b = \"08\";\n  cout << (a + b);\n}",
+      "why": "文字列の + は、左右の文字をそのままつなぎます。 実行結果は「208」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "10",
+        "208",
+        "082"
+      ],
+      "output": "208",
+      "answer": 1
+    },
+    {
+      "id": "cpp-types-4",
+      "title": "割引後の代金",
+      "lesson": "types",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int p = 80, n = 3;\n  cout << (p * n - 10);\n}",
+      "why": "括弧の中を先に計算します。掛け算は足し算や引き算より優先されます。 実行結果は「230」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "230",
+        "160",
+        "210"
+      ],
+      "output": "230",
+      "answer": 0
+    },
+    {
+      "id": "cpp-types-5",
+      "title": "整数と小数",
+      "lesson": "types",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int n = 9;\n  cout << (n / 2.0);\n}",
+      "why": "Python の / は実数の割り算です。C++ では一方を double にすると小数部分を残せます。 実行結果は「4.5」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "1",
+        "4.5",
+        "4"
+      ],
+      "output": "4.5",
+      "answer": 1
+    },
+    {
+      "id": "cpp-types-6",
+      "title": "小数を整数に変える",
+      "lesson": "types",
+      "code": "#include <cmath>\n#include <iostream>\nusing namespace std;\n\nint main() {\n  double x = 8.9;\n  cout << (int(x));\n}",
+      "why": "小数を整数型に変換すると、小数部分は 0 に近づく方向に切り捨てられます。 実行結果は「8」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "9",
+        "8",
+        "8.9"
+      ],
+      "output": "8",
+      "answer": 1
+    },
+    {
+      "id": "cpp-types-7",
+      "title": "変数の上書き",
+      "lesson": "types",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int a = 7;\n  int b = a;\n  a = 12;\n  cout << (b);\n}",
+      "why": "別の変数に数値を代入すると、その時点の値がコピーされます。 実行結果は「7」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "19",
+        "7",
+        "12"
+      ],
+      "output": "7",
+      "answer": 1
+    },
+    {
+      "id": "cpp-types-8",
+      "title": "数字を文字にする",
+      "lesson": "types",
+      "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n  int n = 42;\n  cout << (to_string(n) + \"0\");\n}",
+      "why": "数を文字列に直せば、名前の一部として連結できます。 実行結果は「420」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "52",
+        "420",
+        "42"
+      ],
+      "output": "420",
+      "answer": 1
+    },
+    {
+      "id": "cpp-types-9",
+      "title": "空白で分割",
+      "lesson": "types",
+      "code": "#include <iostream>\n#include <sstream>\n#include <string>\nusing namespace std;\n\nint main() {\n  istringstream in(\"red blue\");\n  string a, b;\n  in >> a >> b;\n  cout << (b);\n}",
+      "why": "分割に使う文字によって、取り出せる部分が変わります。 実行結果は「blue」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "redblue",
+        "red",
+        "blue"
+      ],
+      "output": "blue",
+      "answer": 2
+    },
+    {
+      "id": "cpp-types-10",
+      "title": "改行を含む長さ",
+      "lesson": "types",
+      "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n  string s = \"AB\\nC\";\n  cout << (s.size());\n}",
+      "why": "改行は 1 文字として扱われ、空白も文字数に含まれます。 実行結果は「4」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "5",
+        "3",
+        "4"
+      ],
+      "output": "4",
+      "answer": 2
+    },
+    {
+      "id": "cpp-types-11",
+      "title": "温度差の絶対値",
+      "lesson": "types",
+      "code": "#include <cmath>\n#include <iostream>\nusing namespace std;\n\nint main() {\n  int a = 2, b = 9;\n  cout << (abs(a - b));\n}",
+      "why": "abs は原点からの距離を返すので、結果は負になりません。 実行結果は「7」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "7",
+        "11",
+        "-7"
+      ],
+      "output": "7",
+      "answer": 0
+    },
+    {
+      "id": "cpp-types-12",
+      "title": "二進数の読み方",
+      "lesson": "types",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int x = 0b1011;\n  cout << (x);\n}",
+      "why": "二進数の各桁は右から 1、2、4、8 と重みが増えます。正の小さな整数の左シフト 1 回は 2 倍です。 実行結果は「11」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "22",
+        "10",
+        "11"
+      ],
+      "output": "11",
+      "answer": 2
+    },
+    {
+      "id": "cpp-types-13",
+      "title": "代入演算の順番",
+      "lesson": "types",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int x = 5;\n  x += 2;\n  x *= 3;\n  cout << (x);\n}",
+      "why": "複合代入では、各行で更新した結果を次の行で使います。 実行結果は「21」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "21",
+        "11",
+        "15"
+      ],
+      "output": "21",
+      "answer": 0
+    },
+    {
+      "id": "cpp-types-14",
+      "title": "経過時間の計算",
+      "lesson": "types",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int h = 2, m = 5;\n  cout << (60 * h + m);\n}",
+      "why": "1 時間は 60 分です。時と分に分けるときは商と余りを使います。 実行結果は「125」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "7",
+        "205",
+        "125"
+      ],
+      "output": "125",
+      "answer": 2
+    },
+    {
+      "id": "cpp-types-15",
+      "title": "文字コードの差",
+      "lesson": "types",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  char s = 'C';\n  cout << (s - 'A');\n}",
+      "why": "ASCII の数字は 0 から 9 まで順に並ぶので、文字コードの差から数値が求められます。 実行結果は「2」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "3",
+        "67",
+        "2"
+      ],
+      "output": "2",
+      "answer": 2
+    },
+    {
+      "id": "cpp-conditions-1",
+      "title": "合格点の境目",
+      "lesson": "conditions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int n = 60;\n  cout << (n >= 60 ? \"OK\" : \"NG\");\n}",
+      "why": "「以上」「以下」には等しい場合も含まれます。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "OK",
+        "NG"
+      ],
+      "output": "OK",
+      "answer": 0
+    },
+    {
+      "id": "cpp-conditions-2",
+      "title": "学生限定の割引",
+      "lesson": "conditions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int student = 1;\n  int age = 25;\n  cout << (student && age < 25 ? \"OK\" : \"NG\");\n}",
+      "why": "and と && は両方の成立、or と || は少なくとも一方の成立を表します。 実行結果は「NG」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "NG",
+        "OK"
+      ],
+      "output": "NG",
+      "answer": 0
+    },
+    {
+      "id": "cpp-conditions-3",
+      "title": "偶数の判定",
+      "lesson": "conditions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int n = 14;\n  cout << (n % 2 == 0 ? \"OK\" : \"NG\");\n}",
+      "why": "割り切れる場合は剰余が 0 です。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "OK",
+        "NG"
+      ],
+      "output": "OK",
+      "answer": 0
+    },
+    {
+      "id": "cpp-conditions-4",
+      "title": "営業時間内か",
+      "lesson": "conditions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int h = 9;\n  cout << (9 <= h && h < 18 ? \"OK\" : \"NG\");\n}",
+      "why": "開始を含み終了を含まない区間は、左端に <=、右端に < を使います。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "NG",
+        "OK"
+      ],
+      "output": "OK",
+      "answer": 1
+    },
+    {
+      "id": "cpp-conditions-5",
+      "title": "同じ値の判定",
+      "lesson": "conditions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int a = 4;\n  int b = 4;\n  cout << (a == b ? \"OK\" : \"NG\");\n}",
+      "why": "== は等しいか、!= は異なるかを比較します。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "NG",
+        "OK"
+      ],
+      "output": "OK",
+      "answer": 1
+    },
+    {
+      "id": "cpp-conditions-6",
+      "title": "在庫と注文数",
+      "lesson": "conditions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int stock = 3;\n  int order = 3;\n  cout << (stock >= order ? \"OK\" : \"NG\");\n}",
+      "why": "注文数と在庫が同じなら、ちょうど在庫を使い切れます。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "OK",
+        "NG"
+      ],
+      "output": "OK",
+      "answer": 0
+    },
+    {
+      "id": "cpp-conditions-7",
+      "title": "処理の優先順位",
+      "lesson": "conditions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int a = 1;\n  int b = 0;\n  int c = 0;\n  cout << (a || b && c ? \"OK\" : \"NG\");\n}",
+      "why": "論理積は論理和より先に評価されます。括弧があれば内側を優先します。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "NG",
+        "OK"
+      ],
+      "output": "OK",
+      "answer": 1
+    },
+    {
+      "id": "cpp-conditions-8",
+      "title": "入場を拒否する条件",
+      "lesson": "conditions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int banned = 0;\n  cout << (!banned ? \"OK\" : \"NG\");\n}",
+      "why": "否定は条件の真偽を反転します。括弧がある場合は中の条件全体を反転します。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "OK",
+        "NG"
+      ],
+      "output": "OK",
+      "answer": 0
+    },
+    {
+      "id": "cpp-conditions-9",
+      "title": "うるう年の例外",
+      "lesson": "conditions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int y = 1900;\n  cout << (y % 4 == 0 && y % 100 != 0 || y % 400 == 0 ? \"OK\"\n                                                      : \"NG\");\n}",
+      "why": "西暦が 100 で割り切れる年は、さらに 400 で割り切れるときだけうるう年です。 実行結果は「NG」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "OK",
+        "NG"
+      ],
+      "output": "NG",
+      "answer": 1
+    },
+    {
+      "id": "cpp-conditions-10",
+      "title": "タクシーの深夜料金",
+      "lesson": "conditions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int h = 2;\n  cout << (h >= 22 || h < 5 ? \"OK\" : \"NG\");\n}",
+      "why": "深夜の時間帯は、開始時刻以上か翌朝の終了時刻未満という二つの区間に分けられます。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "OK",
+        "NG"
+      ],
+      "output": "OK",
+      "answer": 0
+    },
+    {
+      "id": "cpp-conditions-11",
+      "title": "小さい方を採用",
+      "lesson": "conditions",
+      "code": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n  int a = 9;\n  int b = 3;\n  cout << (min(a, b));\n}",
+      "why": "min は小さい方を、max は大きい方を返します。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "3",
+        "6",
+        "9"
+      ],
+      "output": "3",
+      "answer": 0
+    },
+    {
+      "id": "cpp-conditions-12",
+      "title": "値引き額",
+      "lesson": "conditions",
+      "code": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n  int n = 80;\n  cout << (max(0, n - 50));\n}",
+      "why": "計算した値と 0 の大きい方を使うと、結果が負になりません。 実行結果は「30」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "80",
+        "0",
+        "30"
+      ],
+      "output": "30",
+      "answer": 2
+    },
+    {
+      "id": "cpp-conditions-13",
+      "title": "入場料の分岐",
+      "lesson": "conditions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int age = 12;\n  cout << (age < 12 ? 500 : 900);\n}",
+      "why": "条件を満たす場合と満たさない場合で、選ばれる金額が変わります。 実行結果は「900」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "500",
+        "900",
+        "0"
+      ],
+      "output": "900",
+      "answer": 1
+    },
+    {
+      "id": "cpp-conditions-14",
+      "title": "三段階の評価",
+      "lesson": "conditions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int s = 78;\n  cout << (s >= 80 ? \"A\" : s >= 60 ? \"B\" : \"C\");\n}",
+      "why": "上から条件を確認し、最初に成立した分岐の結果を採用します。 実行結果は「B」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "A",
+        "C",
+        "B"
+      ],
+      "output": "B",
+      "answer": 2
+    },
+    {
+      "id": "cpp-conditions-15",
+      "title": "真偽値の合計",
+      "lesson": "conditions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int x = 6;\n  cout << ((x > 0) + (x % 2 == 0) + (x > 10));\n}",
+      "why": "真偽値を整数として扱うと、真は 1、偽は 0 です。 実行結果は「2」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "2",
+        "3",
+        "1"
+      ],
+      "output": "2",
+      "answer": 0
+    },
+    {
+      "id": "cpp-lists-1",
+      "title": "最初の駅の番号",
+      "lesson": "lists",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {4, 8, 12};\n  cout << (a[1]);\n}",
+      "why": "添字は 0 から始まります。人が数える順番から 1 を引いた値が添字です。 実行結果は「8」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "4",
+        "8",
+        "12"
+      ],
+      "output": "8",
+      "answer": 1
+    },
+    {
+      "id": "cpp-lists-2",
+      "title": "末尾から読む",
+      "lesson": "lists",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {11, 9, 6};\n  cout << (a.back());\n}",
+      "why": "要素数から 1 を引くと最後の添字になります。 実行結果は「6」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "9",
+        "11",
+        "6"
+      ],
+      "output": "6",
+      "answer": 2
+    },
+    {
+      "id": "cpp-lists-3",
+      "title": "隣の席との差",
+      "lesson": "lists",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {2, 7, 11};\n  cout << (a[2] - a[1]);\n}",
+      "why": "後の値から前の値を引くと、増加量が求められます。 実行結果は「4」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "5",
+        "4",
+        "18"
+      ],
+      "output": "4",
+      "answer": 1
+    },
+    {
+      "id": "cpp-lists-4",
+      "title": "最大値の位置",
+      "lesson": "lists",
+      "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {5, 19, 4};\n  cout << (max_element(a.begin(), a.end()) - a.begin());\n}",
+      "why": "最大値や最小値そのものと、それが入っている位置を区別しましょう。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "1",
+        "19",
+        "4"
+      ],
+      "output": "1",
+      "answer": 0
+    },
+    {
+      "id": "cpp-lists-5",
+      "title": "要素数を数える",
+      "lesson": "lists",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {7, 7, 8, 9};\n  cout << (a.size());\n}",
+      "why": "同じ数が複数あっても、それぞれ 1 要素として数えます。 実行結果は「4」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "3",
+        "4",
+        "7"
+      ],
+      "output": "4",
+      "answer": 1
+    },
+    {
+      "id": "cpp-lists-6",
+      "title": "中央の要素",
+      "lesson": "lists",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {8, 6, 1, 3, 5};\n  cout << (a[a.size() / 2]);\n}",
+      "why": "要素数を 2 で整数除算すると、偶数個の場合は中央の二つのうち右側の添字になります。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "1",
+        "3",
+        "6"
+      ],
+      "output": "1",
+      "answer": 0
+    },
+    {
+      "id": "cpp-lists-7",
+      "title": "添字をたどる",
+      "lesson": "lists",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {2, 0, 1};\n  cout << (a[a[0]]);\n}",
+      "why": "内側の添字で値を取得し、その値を外側の添字として使います。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "0",
+        "1",
+        "2"
+      ],
+      "output": "1",
+      "answer": 1
+    },
+    {
+      "id": "cpp-lists-8",
+      "title": "末尾に追加",
+      "lesson": "lists",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {4, 8};\n  a.push_back(9);\n  cout << (a.back());\n}",
+      "why": "末尾への追加では元の順番は変わらず、要素数が 1 増えます。 実行結果は「9」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "8",
+        "4",
+        "9"
+      ],
+      "output": "9",
+      "answer": 2
+    },
+    {
+      "id": "cpp-lists-9",
+      "title": "末尾から削除",
+      "lesson": "lists",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {3, 6, 9};\n  a.pop_back();\n  cout << (a.back());\n}",
+      "why": "削除した位置より後ろの要素は、一つ前の位置に移ります。 実行結果は「6」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "3",
+        "6",
+        "2"
+      ],
+      "output": "6",
+      "answer": 1
+    },
+    {
+      "id": "cpp-lists-10",
+      "title": "順番を入れ替える",
+      "lesson": "lists",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {2, 5, 8};\n  swap(a[0], a[2]);\n  cout << (a[0]);\n}",
+      "why": "二つの場所の値だけを交換し、それ以外の位置はそのままです。 実行結果は「8」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "8",
+        "5",
+        "2"
+      ],
+      "output": "8",
+      "answer": 0
+    },
+    {
+      "id": "cpp-lists-11",
+      "title": "昇順に整理",
+      "lesson": "lists",
+      "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {9, 1, 5};\n  sort(a.begin(), a.end());\n  cout << (a[0]);\n}",
+      "why": "昇順に並べると、先頭が最小、末尾が最大になります。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "5",
+        "9",
+        "1"
+      ],
+      "output": "1",
+      "answer": 2
+    },
+    {
+      "id": "cpp-lists-12",
+      "title": "表の行と列",
+      "lesson": "lists",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<vector<int>> a = {{1, 2}, {3, 4}};\n  cout << (a[1][0]);\n}",
+      "why": "最初の添字が行、次の添字が列です。同じ添字を重ねると対角線上の要素になります。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "3",
+        "2",
+        "4"
+      ],
+      "output": "3",
+      "answer": 0
+    },
+    {
+      "id": "cpp-lists-13",
+      "title": "コピーを変更する",
+      "lesson": "lists",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {5, 6};\n  auto b = a;\n  b[0] = 8;\n  cout << (a[0]);\n}",
+      "why": "コピーを変更しても元のデータは変わりません。同じ実体を参照する場合は変化が共有されます。 実行結果は「5」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "6",
+        "8",
+        "5"
+      ],
+      "output": "5",
+      "answer": 2
+    },
+    {
+      "id": "cpp-lists-14",
+      "title": "部分文字列の長さ",
+      "lesson": "lists",
+      "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n  string s = \"abcdef\";\n  cout << (s.substr(1, 3));\n}",
+      "why": "Python のスライスは終了位置を含みません。C++ の substr の第 2 引数は取り出す文字数です。 実行結果は「bcd」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "bcd",
+        "bc",
+        "abcd"
+      ],
+      "output": "bcd",
+      "answer": 0
+    },
+    {
+      "id": "cpp-loops-1",
+      "title": "合計を求める",
+      "lesson": "loops",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {2, 5, 7};\n  int ans = 0;\n  for (int x : a) {\n    ans += x;\n  }\n  cout << (ans);\n}",
+      "why": "各回の結果を次の計算に引き継ぐには、右辺で更新前の値を使います。 実行結果は「14」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "13",
+        "14",
+        "15"
+      ],
+      "output": "14",
+      "answer": 1
+    },
+    {
+      "id": "cpp-loops-2",
+      "title": "掛け算の初期値",
+      "lesson": "loops",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {2, 3, 4};\n  int ans = 1;\n  for (int x : a) {\n    ans *= x;\n  }\n  cout << (ans);\n}",
+      "why": "積を求めるときの初期値は 1 です。0 から始めると何を掛けても 0 になります。 実行結果は「24」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "24",
+        "23",
+        "25"
+      ],
+      "output": "24",
+      "answer": 0
+    },
+    {
+      "id": "cpp-loops-3",
+      "title": "最大値の更新",
+      "lesson": "loops",
+      "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {2, 7, 3};\n  int ans = 0;\n  for (int x : a) {\n    ans = max(ans, x);\n  }\n  cout << (ans);\n}",
+      "why": "初期値を含めて、今までで最も大きい値または小さい値を残します。 実行結果は「7」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "7",
+        "8",
+        "6"
+      ],
+      "output": "7",
+      "answer": 0
+    },
+    {
+      "id": "cpp-loops-4",
+      "title": "偶数だけ足す",
+      "lesson": "loops",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {1, 2, 5, 8};\n  int ans = 0;\n  for (int x : a) {\n    if (x % 2 == 0)\n      ans += x;\n  }\n  cout << (ans);\n}",
+      "why": "剰余で偶数と奇数を区別し、条件に合うときだけ加算します。 実行結果は「10」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "9",
+        "10",
+        "11"
+      ],
+      "output": "10",
+      "answer": 1
+    },
+    {
+      "id": "cpp-loops-5",
+      "title": "条件に合う人数",
+      "lesson": "loops",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {55, 60, 70};\n  int ans = 0;\n  for (int x : a) {\n    ans += (x >= 60);\n  }\n  cout << (ans);\n}",
+      "why": "条件が成立した回数を求めるときは、得点そのものを加える必要はありません。 実行結果は「2」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "2",
+        "1",
+        "3"
+      ],
+      "output": "2",
+      "answer": 0
+    },
+    {
+      "id": "cpp-loops-6",
+      "title": "桁をつなぐ",
+      "lesson": "loops",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {1, 0, 4};\n  int ans = 0;\n  for (int x : a) {\n    ans = ans * 10 + x;\n  }\n  cout << (ans);\n}",
+      "why": "次の数字を末尾に足す前に、今までの数を 10 倍して一桁分ずらします。 実行結果は「104」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "104",
+        "105",
+        "103"
+      ],
+      "output": "104",
+      "answer": 0
+    },
+    {
+      "id": "cpp-loops-7",
+      "title": "符号を無視した距離",
+      "lesson": "loops",
+      "code": "#include <cmath>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {-2, 4, -1};\n  int ans = 0;\n  for (int x : a) {\n    ans += abs(x);\n  }\n  cout << (ans);\n}",
+      "why": "移動方向にかかわらず、それぞれの移動量の絶対値を足します。 実行結果は「7」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "8",
+        "7",
+        "6"
+      ],
+      "output": "7",
+      "answer": 1
+    },
+    {
+      "id": "cpp-loops-8",
+      "title": "残高を更新",
+      "lesson": "loops",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {7, 3, 18};\n  int ans = 100;\n  for (int x : a) {\n    ans -= x;\n  }\n  cout << (ans);\n}",
+      "why": "現在の残高から毎回の支出を引きます。最初の予算に戻さないよう注意します。 実行結果は「72」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "73",
+        "71",
+        "72"
+      ],
+      "output": "72",
+      "answer": 2
+    },
+    {
+      "id": "cpp-loops-9",
+      "title": "ループで二乗を足す",
+      "lesson": "loops",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {2, 3, 4};\n  int ans = 0;\n  for (int x : a) {\n    ans += x * x;\n  }\n  cout << (ans);\n}",
+      "why": "それぞれを二乗してから合計します。合計を二乗した値とは異なります。 実行結果は「29」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "28",
+        "30",
+        "29"
+      ],
+      "output": "29",
+      "answer": 2
+    },
+    {
+      "id": "cpp-loops-10",
+      "title": "終点を含まない範囲",
+      "lesson": "loops",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int s = 0;\n  for (int i = 1; i < 5; i++)\n    s += i;\n  cout << (s);\n}",
+      "why": "range の終了値や i < n の n は、実際の繰り返しに含まれません。 実行結果は「10」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "15",
+        "6",
+        "10"
+      ],
+      "output": "10",
+      "answer": 2
+    },
+    {
+      "id": "cpp-loops-11",
+      "title": "途中で終了",
+      "lesson": "loops",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int s = 0;\n  for (int x : {3, 0, 7}) {\n    if (x == 0)\n      break;\n    s += x;\n  }\n  cout << (s);\n}",
+      "why": "break に到達すると、残りの要素を調べずにループを終了します。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "0",
+        "3",
+        "10"
+      ],
+      "output": "3",
+      "answer": 1
+    },
+    {
+      "id": "cpp-loops-12",
+      "title": "読み飛ばす要素",
+      "lesson": "loops",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int s = 0;\n  for (int x : {4, -2, 5}) {\n    if (x < 0)\n      continue;\n    s += x;\n  }\n  cout << (s);\n}",
+      "why": "continue はその回の残りの処理を飛ばし、次の回へ進みます。 実行結果は「9」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "4",
+        "7",
+        "9"
+      ],
+      "output": "9",
+      "answer": 2
+    },
+    {
+      "id": "cpp-loops-13",
+      "title": "倍にする回数",
+      "lesson": "loops",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int n = 1;\n  while (n < 9)\n    n *= 2;\n  cout << (n);\n}",
+      "why": "while は処理を始める前に毎回条件を確認します。 実行結果は「16」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "9",
+        "8",
+        "16"
+      ],
+      "output": "16",
+      "answer": 2
+    },
+    {
+      "id": "cpp-loops-14",
+      "title": "二重ループの実行回数",
+      "lesson": "loops",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int n = 0;\n  for (int i = 0; i < 2; i++)\n    for (int j = 0; j < 3; j++)\n      n++;\n  cout << (n);\n}",
+      "why": "内側のループは、外側のループが 1 回進むたびに最初から実行されます。 実行結果は「6」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "6",
+        "5",
+        "3"
+      ],
+      "output": "6",
+      "answer": 0
+    },
+    {
+      "id": "cpp-dicts-1",
+      "title": "名前で取り出す",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n  map<string, int> d = {{\"a\", 3}, {\"b\", 7}};\n  cout << (d[\"a\"]);\n}",
+      "why": "キーを指定すれば、登録された順番に関係なく対応する値を取得できます。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "0",
+        "7",
+        "3"
+      ],
+      "output": "3",
+      "answer": 2
+    },
+    {
+      "id": "cpp-dicts-2",
+      "title": "価格の上書き",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n  map<string, int> d = {{\"a\", 3}, {\"b\", 7}};\n  d[\"a\"] = 12;\n  cout << (d[\"a\"]);\n}",
+      "why": "同じキーに再び代入すると、前の値が新しい値で置き換わります。 実行結果は「12」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "3",
+        "15",
+        "12"
+      ],
+      "output": "12",
+      "answer": 2
+    },
+    {
+      "id": "cpp-dicts-3",
+      "title": "登録後の件数",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n  map<string, int> d = {{\"a\", 3}, {\"b\", 7}};\n  d[\"c\"] = 3;\n  cout << (d.size());\n}",
+      "why": "同じキーの値を変えても件数は増えません。新しいキーを登録した場合だけ増えます。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "1",
+        "3",
+        "2"
+      ],
+      "output": "3",
+      "answer": 1
+    },
+    {
+      "id": "cpp-dicts-4",
+      "title": "項目の削除",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n  map<string, int> d = {{\"a\", 3}, {\"b\", 7}};\n  d.erase(\"b\");\n  cout << (d.size());\n}",
+      "why": "削除するキーが存在すれば、そのキーと対応する値が取り除かれます。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "0",
+        "2",
+        "1"
+      ],
+      "output": "1",
+      "answer": 2
+    },
+    {
+      "id": "cpp-dicts-5",
+      "title": "在庫を増やす",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n  map<string, int> d = {{\"a\", 3}, {\"b\", 7}};\n  d[\"a\"] += 4;\n  cout << (d[\"a\"]);\n}",
+      "why": "キーで指定した値に対しても、数値の複合代入を使えます。 実行結果は「7」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "4",
+        "7",
+        "3"
+      ],
+      "output": "7",
+      "answer": 1
+    },
+    {
+      "id": "cpp-dicts-6",
+      "title": "二商品の合計",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n  map<string, int> d = {{\"a\", 3}, {\"b\", 7}};\n  cout << (d[\"a\"] + d[\"b\"]);\n}",
+      "why": "別々のキーから取り出した数値を使って計算できます。 実行結果は「10」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "7",
+        "10",
+        "4"
+      ],
+      "output": "10",
+      "answer": 1
+    },
+    {
+      "id": "cpp-dicts-7",
+      "title": "未登録の既定値",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n  map<string, int> d = {{\"a\", 3}, {\"b\", 7}};\n  cout << (d.count(\"z\") ? d.at(\"z\") : 5);\n}",
+      "why": "Python の get や C++ の count を利用すると、存在しないキーの扱いを決められます。 実行結果は「5」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "0",
+        "5",
+        "3"
+      ],
+      "output": "5",
+      "answer": 1
+    },
+    {
+      "id": "cpp-dicts-8",
+      "title": "キーの存在",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n  map<string, int> d = {{\"a\", 3}, {\"b\", 7}};\n  cout << (d.count(\"b\"));\n}",
+      "why": "キーがあるか調べる操作だけでは、新しい項目は登録されません。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "2",
+        "1",
+        "0"
+      ],
+      "output": "1",
+      "answer": 1
+    },
+    {
+      "id": "cpp-dicts-9",
+      "title": "既存の値を保つ",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n  map<string, int> d = {{\"a\", 3}, {\"b\", 7}};\n  d.emplace(\"a\", 9);\n  cout << (d[\"a\"]);\n}",
+      "why": "setdefault や emplace は、キーがすでにある場合に既存の値を保持します。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "12",
+        "9",
+        "3"
+      ],
+      "output": "3",
+      "answer": 2
+    },
+    {
+      "id": "cpp-dicts-10",
+      "title": "項目をコピー",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n  map<string, int> d = {{\"a\", 3}, {\"b\", 7}};\n  d[\"c\"] = d[\"a\"];\n  d[\"a\"] = 9;\n  cout << (d[\"c\"]);\n}",
+      "why": "数値を別のキーに代入した後で元の値を変えても、コピーした値は変わりません。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "9",
+        "3",
+        "7"
+      ],
+      "output": "3",
+      "answer": 1
+    },
+    {
+      "id": "cpp-dicts-11",
+      "title": "集計値を倍にする",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n  map<string, int> d = {{\"a\", 3}, {\"b\", 7}};\n  d[\"b\"] *= 2;\n  cout << (d[\"b\"]);\n}",
+      "why": "辞書から取り出した値も、掛け算の左右で使えます。 実行結果は「14」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "9",
+        "14",
+        "7"
+      ],
+      "output": "14",
+      "answer": 1
+    },
+    {
+      "id": "cpp-dicts-12",
+      "title": "内容を消す",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n  map<string, int> d = {{\"a\", 3}, {\"b\", 7}};\n  d.clear();\n  cout << (d.size());\n}",
+      "why": "clear は登録内容をすべて取り除きます。その後も同じ変数を使えます。 実行結果は「0」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "2",
+        "0",
+        "1"
+      ],
+      "output": "0",
+      "answer": 1
+    },
+    {
+      "id": "cpp-dicts-13",
+      "title": "異なる単語の数",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <set>\n#include <string>\nusing namespace std;\n\nint main() {\n  string w = \"apple\";\n  set<char> s(w.begin(), w.end());\n  cout << (s.size());\n}",
+      "why": "集合は重複をまとめます。すでに存在する値を追加しても要素数は変わりません。 実行結果は「4」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "4",
+        "3",
+        "5"
+      ],
+      "output": "4",
+      "answer": 0
+    },
+    {
+      "id": "cpp-dicts-14",
+      "title": "単語の頻度",
+      "lesson": "dicts",
+      "code": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n  map<char, int> d;\n  for (char x : string(\"aba\"))\n    d[x]++;\n  cout << (d['a']);\n}",
+      "why": "出現するたびに、そのキーの値を 1 増やします。初回は 0 から始めます。 実行結果は「2」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "3",
+        "2",
+        "1"
+      ],
+      "output": "2",
+      "answer": 1
+    },
+    {
+      "id": "cpp-functions-1",
+      "title": "関数の戻り値",
+      "lesson": "functions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int x) { return x - 100; };\n  cout << (f(500));\n}",
+      "why": "関数の呼び出しは、return で返された値として計算に使えます。 実行結果は「400」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "400",
+        "500",
+        "100"
+      ],
+      "output": "400",
+      "answer": 0
+    },
+    {
+      "id": "cpp-functions-2",
+      "title": "同じ関数を 2 回呼ぶ",
+      "lesson": "functions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int x) { return x * 2; };\n  cout << (f(3) + f(4));\n}",
+      "why": "引数の異なる呼び出しは、それぞれ独立した結果を返します。 実行結果は「14」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "24",
+        "7",
+        "14"
+      ],
+      "output": "14",
+      "answer": 2
+    },
+    {
+      "id": "cpp-functions-3",
+      "title": "関数を重ねる",
+      "lesson": "functions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int x) { return x + 3; };\n  cout << (f(f(1)));\n}",
+      "why": "内側の関数を先に計算し、その戻り値を外側の引数にします。 実行結果は「7」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "3",
+        "4",
+        "7"
+      ],
+      "output": "7",
+      "answer": 2
+    },
+    {
+      "id": "cpp-functions-4",
+      "title": "関数の中で条件分岐",
+      "lesson": "functions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int x) { return x < 0 ? 0 : x; };\n  cout << (f(-7));\n}",
+      "why": "条件に応じて返す値を切り替えられます。 実行結果は「0」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "-7",
+        "0",
+        "7"
+      ],
+      "output": "0",
+      "answer": 1
+    },
+    {
+      "id": "cpp-functions-5",
+      "title": "税込み価格を返す",
+      "lesson": "functions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int x) { return x * 110 / 100; };\n  cout << (f(120));\n}",
+      "why": "入力した価格に税率を掛け、ここでは整数の金額に直しています。 実行結果は「132」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "132",
+        "120",
+        "12"
+      ],
+      "output": "132",
+      "answer": 0
+    },
+    {
+      "id": "cpp-functions-6",
+      "title": "余りを返す関数",
+      "lesson": "functions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int x) { return x % 10; };\n  cout << (f(269));\n}",
+      "why": "10 で割った余りには、正の整数の一の位が残ります。 実行結果は「9」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "26",
+        "2",
+        "9"
+      ],
+      "output": "9",
+      "answer": 2
+    },
+    {
+      "id": "cpp-functions-7",
+      "title": "絶対値の差",
+      "lesson": "functions",
+      "code": "#include <cmath>\n#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int x) { return abs(x); };\n  cout << (f(-8) - f(3));\n}",
+      "why": "絶対値の計算が終わってから二つの結果の差を求めます。 実行結果は「5」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "5",
+        "11",
+        "-11"
+      ],
+      "output": "5",
+      "answer": 0
+    },
+    {
+      "id": "cpp-functions-8",
+      "title": "経過時間の単位",
+      "lesson": "functions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int x) { return 60 * x; };\n  cout << (f(2) + 15);\n}",
+      "why": "分単位の値を秒に換算し、さらに秒数を加えます。 実行結果は「135」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "135",
+        "102",
+        "1350"
+      ],
+      "output": "135",
+      "answer": 0
+    },
+    {
+      "id": "cpp-functions-9",
+      "title": "切り上げで必要な箱数",
+      "lesson": "functions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int x) { return (x + 3) / 4; };\n  cout << (f(9));\n}",
+      "why": "1 箱 4 個の場合、個数に 3 を足してから整数除算すると、端数を切り上げられます。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "3",
+        "4",
+        "2"
+      ],
+      "output": "3",
+      "answer": 0
+    },
+    {
+      "id": "cpp-functions-10",
+      "title": "平方の合計",
+      "lesson": "functions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int x) { return x * x; };\n  cout << (f(3) + f(4));\n}",
+      "why": "各引数の二乗を別々に求め、最後に足します。 実行結果は「25」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "49",
+        "25",
+        "7"
+      ],
+      "output": "25",
+      "answer": 1
+    },
+    {
+      "id": "cpp-functions-11",
+      "title": "上限のある得点",
+      "lesson": "functions",
+      "code": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int x) { return min(x, 100); };\n  cout << (f(112) + f(96));\n}",
+      "why": "各回の得点に上限を適用した後、二つの点数を合計します。 実行結果は「196」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "208",
+        "100",
+        "196"
+      ],
+      "output": "196",
+      "answer": 2
+    },
+    {
+      "id": "cpp-functions-12",
+      "title": "真偽を整数で返す",
+      "lesson": "functions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int x) { return int(x % 3 == 0); };\n  cout << (f(9) + f(4));\n}",
+      "why": "等しい場合には剰余が 0 になります。真を 1、偽を 0 に変換します。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "1",
+        "0",
+        "2"
+      ],
+      "output": "1",
+      "answer": 0
+    },
+    {
+      "id": "cpp-functions-13",
+      "title": "値渡しとローカル変数",
+      "lesson": "functions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int x) { return ++x; };\n  int n = 4;\n  int m = f(n);\n  cout << (n);\n}",
+      "why": "引数の整数に新しい値を代入しても、呼び出し元の変数には代入されません。 実行結果は「4」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "5",
+        "9",
+        "4"
+      ],
+      "output": "4",
+      "answer": 2
+    },
+    {
+      "id": "cpp-functions-14",
+      "title": "引数の既定値",
+      "lesson": "functions",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  auto f = [](int p, int n = 2) { return p * n; };\n  cout << (f(7) + f(3, 1));\n}",
+      "why": "呼び出しで引数を省略した場合は、定義側の既定値が使われます。 実行結果は「17」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "17",
+        "10",
+        "20"
+      ],
+      "output": "17",
+      "answer": 0
+    },
+    {
+      "id": "cpp-tests-1",
+      "title": "送料無料になる境界値",
+      "lesson": "tests",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int x = 3000;\n  cout << (x > 3000 ? 0 : 300);\n}",
+      "why": "合計が 3000 ちょうどの場合に > が成立するかを確認します。 実行結果は「300」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "3000",
+        "300",
+        "0"
+      ],
+      "output": "300",
+      "answer": 1
+    },
+    {
+      "id": "cpp-tests-2",
+      "title": "空の配列をテスト",
+      "lesson": "tests",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a;\n  cout << (a.empty() ? -1 : int(a.size()));\n}",
+      "why": "要素がなければ長さは 0 です。除算の前に空かどうかを確かめています。 実行結果は「-1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "0",
+        "1",
+        "-1"
+      ],
+      "output": "-1",
+      "answer": 2
+    },
+    {
+      "id": "cpp-tests-3",
+      "title": "除数がゼロの場合",
+      "lesson": "tests",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int n = 0;\n  cout << (n ? 12 / n : -1);\n}",
+      "why": "条件式では選ばれた側だけを評価するので、ここでは 0 での除算を避けられます。 実行結果は「-1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "0",
+        "-1",
+        "12"
+      ],
+      "output": "-1",
+      "answer": 1
+    },
+    {
+      "id": "cpp-tests-4",
+      "title": "範囲を外れた点数",
+      "lesson": "tests",
+      "code": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n  int n = 101;\n  cout << (min(100, max(0, n)));\n}",
+      "why": "最大値を超える得点を上限で切ります。上限ちょうどと直後を比較してみましょう。 実行結果は「100」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "101",
+        "100",
+        "0"
+      ],
+      "output": "100",
+      "answer": 1
+    },
+    {
+      "id": "cpp-tests-5",
+      "title": "うるう年の二月",
+      "lesson": "tests",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int y = 2024;\n  cout << (y % 4 == 0 && y % 100 != 0 || y % 400 == 0 ? 29\n                                                      : 28);\n}",
+      "why": "4 の倍数のうち、100 の倍数は 400 の倍数のときだけうるう年です。 実行結果は「29」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "30",
+        "29",
+        "28"
+      ],
+      "output": "29",
+      "answer": 1
+    },
+    {
+      "id": "cpp-tests-6",
+      "title": "負の整数の割り算",
+      "lesson": "tests",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int x = -7;\n  cout << (-7 / 3);\n}",
+      "why": "Python の // は負の無限大の方向に丸めます。C++ の整数除算は 0 の方向に小数部分を捨てます。 実行結果は「-2」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "2",
+        "-3",
+        "-2"
+      ],
+      "output": "-2",
+      "answer": 2
+    },
+    {
+      "id": "cpp-tests-7",
+      "title": "最終バスの判定",
+      "lesson": "tests",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int h = 22;\n  cout << (int(h <= 22));\n}",
+      "why": "最終便と同じ時刻を受け付けるかどうかは、比較に等号を含めるかで決まります。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "1",
+        "22",
+        "0"
+      ],
+      "output": "1",
+      "answer": 0
+    },
+    {
+      "id": "cpp-tests-8",
+      "title": "ログイン試行の上限",
+      "lesson": "tests",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int n = 2;\n  cout << (int(n + 1 >= 3));\n}",
+      "why": "失敗数を増やした後に比較すると、新しい値で判定されます。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "3",
+        "1",
+        "0"
+      ],
+      "output": "1",
+      "answer": 1
+    },
+    {
+      "id": "cpp-tests-9",
+      "title": "残りページ数の端数",
+      "lesson": "tests",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int n = 20;\n  cout << ((n + 9) / 10);\n}",
+      "why": "1 ページ 10 件で割り切れる場合に 1 ページ余分に数えないように確認します。 実行結果は「2」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "1",
+        "3",
+        "2"
+      ],
+      "output": "2",
+      "answer": 2
+    },
+    {
+      "id": "cpp-tests-10",
+      "title": "時刻の繰り上がり",
+      "lesson": "tests",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n  int h = 23;\n  cout << ((h + 3) % 24);\n}",
+      "why": "24 時間制で日付をまたぐときは、24 で割った余りで時刻を求められます。 実行結果は「2」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "2",
+        "26",
+        "3"
+      ],
+      "output": "2",
+      "answer": 0
+    },
+    {
+      "id": "cpp-tests-11",
+      "title": "重なる予約の長さ",
+      "lesson": "tests",
+      "code": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n  int a = 2;\n  int b = 5;\n  int c = 5;\n  int d = 9;\n  cout << (max(0, min(b, d) - max(a, c)));\n}",
+      "why": "共通区間の終点と始点が同じとき、重複する時間は 0 です。 実行結果は「0」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "3",
+        "0",
+        "1"
+      ],
+      "output": "0",
+      "answer": 1
+    },
+    {
+      "id": "cpp-tests-12",
+      "title": "負の金額に対する下限",
+      "lesson": "tests",
+      "code": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n  int price = 300;\n  int coupon = 500;\n  cout << (max(price - coupon, 0));\n}",
+      "why": "クーポン額が購入額を上回った場合を考えます。 実行結果は「0」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "200",
+        "0",
+        "-200"
+      ],
+      "output": "0",
+      "answer": 1
+    },
+    {
+      "id": "cpp-tests-13",
+      "title": "大文字と小文字の区別",
+      "lesson": "tests",
+      "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n  string s = \"Yes\";\n  cout << (int(s == \"yes\"));\n}",
+      "why": "文字列の比較では大文字と小文字は別の文字です。 実行結果は「0」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "1",
+        "0",
+        "3"
+      ],
+      "output": "0",
+      "answer": 1
+    },
+    {
+      "id": "cpp-tests-14",
+      "title": "同点の最初の位置",
+      "lesson": "tests",
+      "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> a = {3, 7, 7, 1};\n  cout << (max_element(a.begin(), a.end()) - a.begin());\n}",
+      "why": "最大値が複数あるとき、最初に見つかった位置を返しています。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "7",
+        "2",
+        "1"
+      ],
+      "output": "1",
+      "answer": 2
+    }
+  ],
+  "python": [
+    {
+      "id": "py-types-3",
+      "title": "文字列をつなぐ",
+      "lesson": "types",
+      "code": "a, b = \"2\", \"08\"\nprint(a+b)",
+      "why": "文字列の + は、左右の文字をそのままつなぎます。 実行結果は「208」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "082",
+        "208",
+        "10"
+      ],
+      "output": "208",
+      "answer": 1
+    },
+    {
+      "id": "py-types-4",
+      "title": "割引後の代金",
+      "lesson": "types",
+      "code": "p, n = 80, 3\nprint(p*n-10)",
+      "why": "括弧の中を先に計算します。掛け算は足し算や引き算より優先されます。 実行結果は「230」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "230",
+        "160",
+        "210"
+      ],
+      "output": "230",
+      "answer": 0
+    },
+    {
+      "id": "py-types-5",
+      "title": "整数と小数",
+      "lesson": "types",
+      "code": "n = 9\nprint(n/2)",
+      "why": "Python の / は実数の割り算です。C++ では一方を double にすると小数部分を残せます。 実行結果は「4.5」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "4",
+        "1",
+        "4.5"
+      ],
+      "output": "4.5",
+      "answer": 2
+    },
+    {
+      "id": "py-types-6",
+      "title": "小数を整数に変える",
+      "lesson": "types",
+      "code": "x = 8.9\nprint(int(x))",
+      "why": "小数を整数型に変換すると、小数部分は 0 に近づく方向に切り捨てられます。 実行結果は「8」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "8.9",
+        "8",
+        "9"
+      ],
+      "output": "8",
+      "answer": 1
+    },
+    {
+      "id": "py-types-7",
+      "title": "変数の上書き",
+      "lesson": "types",
+      "code": "a = 7\nb = a\na = 12\nprint(b)",
+      "why": "別の変数に数値を代入すると、その時点の値がコピーされます。 実行結果は「7」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "12",
+        "7",
+        "19"
+      ],
+      "output": "7",
+      "answer": 1
+    },
+    {
+      "id": "py-types-8",
+      "title": "数字を文字にする",
+      "lesson": "types",
+      "code": "n = 42\nprint(str(n)+\"0\")",
+      "why": "数を文字列に直せば、名前の一部として連結できます。 実行結果は「420」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "52",
+        "420",
+        "42"
+      ],
+      "output": "420",
+      "answer": 1
+    },
+    {
+      "id": "py-types-9",
+      "title": "空白で分割",
+      "lesson": "types",
+      "code": "a,b = \"red blue\".split()\nprint(b)",
+      "why": "分割に使う文字によって、取り出せる部分が変わります。 実行結果は「blue」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "red",
+        "blue",
+        "redblue"
+      ],
+      "output": "blue",
+      "answer": 1
+    },
+    {
+      "id": "py-types-10",
+      "title": "改行を含む長さ",
+      "lesson": "types",
+      "code": "s = \"AB\\nC\"\nprint(len(s))",
+      "why": "改行は 1 文字として扱われ、空白も文字数に含まれます。 実行結果は「4」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "3",
+        "5",
+        "4"
+      ],
+      "output": "4",
+      "answer": 2
+    },
+    {
+      "id": "py-types-11",
+      "title": "温度差の絶対値",
+      "lesson": "types",
+      "code": "a, b = 2, 9\nprint(abs(a-b))",
+      "why": "abs は原点からの距離を返すので、結果は負になりません。 実行結果は「7」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "11",
+        "-7",
+        "7"
+      ],
+      "output": "7",
+      "answer": 2
+    },
+    {
+      "id": "py-types-12",
+      "title": "二進数の読み方",
+      "lesson": "types",
+      "code": "x = 0b1011\nprint(x)",
+      "why": "二進数の各桁は右から 1、2、4、8 と重みが増えます。正の小さな整数の左シフト 1 回は 2 倍です。 実行結果は「11」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "11",
+        "22",
+        "10"
+      ],
+      "output": "11",
+      "answer": 0
+    },
+    {
+      "id": "py-types-13",
+      "title": "代入演算の順番",
+      "lesson": "types",
+      "code": "x = 5\nx += 2\nx *= 3\nprint(x)",
+      "why": "複合代入では、各行で更新した結果を次の行で使います。 実行結果は「21」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "21",
+        "11",
+        "15"
+      ],
+      "output": "21",
+      "answer": 0
+    },
+    {
+      "id": "py-types-14",
+      "title": "経過時間の計算",
+      "lesson": "types",
+      "code": "h, m = 2, 5\nprint(60*h+m)",
+      "why": "1 時間は 60 分です。時と分に分けるときは商と余りを使います。 実行結果は「125」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "7",
+        "205",
+        "125"
+      ],
+      "output": "125",
+      "answer": 2
+    },
+    {
+      "id": "py-types-15",
+      "title": "文字コードの差",
+      "lesson": "types",
+      "code": "s = \"C\"\nprint(ord(s)-ord(\"A\"))",
+      "why": "ASCII の数字は 0 から 9 まで順に並ぶので、文字コードの差から数値が求められます。 実行結果は「2」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "演算の順序とそれぞれのデータ型を確認しましょう。",
+      "choices": [
+        "3",
+        "67",
+        "2"
+      ],
+      "output": "2",
+      "answer": 2
+    },
+    {
+      "id": "py-conditions-3",
+      "title": "偶数の判定",
+      "lesson": "conditions",
+      "code": "n = 14\nprint(\"OK\" if n%2==0 else \"NG\")",
+      "why": "割り切れる場合は剰余が 0 です。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "NG",
+        "OK"
+      ],
+      "output": "OK",
+      "answer": 1
+    },
+    {
+      "id": "py-conditions-4",
+      "title": "営業時間内か",
+      "lesson": "conditions",
+      "code": "h = 9\nprint(\"OK\" if 9<=h and h<18 else \"NG\")",
+      "why": "開始を含み終了を含まない区間は、左端に <=、右端に < を使います。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "NG",
+        "OK"
+      ],
+      "output": "OK",
+      "answer": 1
+    },
+    {
+      "id": "py-conditions-5",
+      "title": "同じ値の判定",
+      "lesson": "conditions",
+      "code": "a = 4\nb = 4\nprint(\"OK\" if a==b else \"NG\")",
+      "why": "== は等しいか、!= は異なるかを比較します。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "OK",
+        "NG"
+      ],
+      "output": "OK",
+      "answer": 0
+    },
+    {
+      "id": "py-conditions-6",
+      "title": "在庫と注文数",
+      "lesson": "conditions",
+      "code": "stock = 3\norder = 3\nprint(\"OK\" if stock>=order else \"NG\")",
+      "why": "注文数と在庫が同じなら、ちょうど在庫を使い切れます。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "NG",
+        "OK"
+      ],
+      "output": "OK",
+      "answer": 1
+    },
+    {
+      "id": "py-conditions-7",
+      "title": "処理の優先順位",
+      "lesson": "conditions",
+      "code": "a = 1\nb = 0\nc = 0\nprint(\"OK\" if a or b and c else \"NG\")",
+      "why": "論理積は論理和より先に評価されます。括弧があれば内側を優先します。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "OK",
+        "NG"
+      ],
+      "output": "OK",
+      "answer": 0
+    },
+    {
+      "id": "py-conditions-8",
+      "title": "入場を拒否する条件",
+      "lesson": "conditions",
+      "code": "banned = 0\nprint(\"OK\" if not banned else \"NG\")",
+      "why": "否定は条件の真偽を反転します。括弧がある場合は中の条件全体を反転します。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "NG",
+        "OK"
+      ],
+      "output": "OK",
+      "answer": 1
+    },
+    {
+      "id": "py-conditions-9",
+      "title": "うるう年の例外",
+      "lesson": "conditions",
+      "code": "y = 1900\nprint(\"OK\" if y%4==0 and y%100!=0 or y%400==0 else \"NG\")",
+      "why": "西暦が 100 で割り切れる年は、さらに 400 で割り切れるときだけうるう年です。 実行結果は「NG」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "NG",
+        "OK"
+      ],
+      "output": "NG",
+      "answer": 0
+    },
+    {
+      "id": "py-conditions-10",
+      "title": "タクシーの深夜料金",
+      "lesson": "conditions",
+      "code": "h = 2\nprint(\"OK\" if h>=22 or h<5 else \"NG\")",
+      "why": "深夜の時間帯は、開始時刻以上か翌朝の終了時刻未満という二つの区間に分けられます。 実行結果は「OK」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "OK",
+        "NG"
+      ],
+      "output": "OK",
+      "answer": 0
+    },
+    {
+      "id": "py-conditions-11",
+      "title": "小さい方を採用",
+      "lesson": "conditions",
+      "code": "a = 9\nb = 3\nprint(min(a,b))",
+      "why": "min は小さい方を、max は大きい方を返します。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "9",
+        "3",
+        "6"
+      ],
+      "output": "3",
+      "answer": 1
+    },
+    {
+      "id": "py-conditions-12",
+      "title": "値引き額",
+      "lesson": "conditions",
+      "code": "n = 80\nprint(max(0,n-50))",
+      "why": "計算した値と 0 の大きい方を使うと、結果が負になりません。 実行結果は「30」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "80",
+        "30",
+        "0"
+      ],
+      "output": "30",
+      "answer": 1
+    },
+    {
+      "id": "py-conditions-13",
+      "title": "入場料の分岐",
+      "lesson": "conditions",
+      "code": "age = 12\nprint(500 if age<12 else 900)",
+      "why": "条件を満たす場合と満たさない場合で、選ばれる金額が変わります。 実行結果は「900」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "900",
+        "0",
+        "500"
+      ],
+      "output": "900",
+      "answer": 0
+    },
+    {
+      "id": "py-conditions-14",
+      "title": "三段階の評価",
+      "lesson": "conditions",
+      "code": "s = 78\nprint(\"A\" if s>=80 else \"B\" if s>=60 else \"C\")",
+      "why": "上から条件を確認し、最初に成立した分岐の結果を採用します。 実行結果は「B」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "output": "B",
+      "answer": 1
+    },
+    {
+      "id": "py-conditions-15",
+      "title": "真偽値の合計",
+      "lesson": "conditions",
+      "code": "x = 6\nprint((x>0)+(x%2==0)+(x>10))",
+      "why": "真偽値を整数として扱うと、真は 1、偽は 0 です。 実行結果は「2」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "条件を一つずつ真か偽かに分けてみましょう。",
+      "choices": [
+        "1",
+        "3",
+        "2"
+      ],
+      "output": "2",
+      "answer": 2
+    },
+    {
+      "id": "py-lists-3",
+      "title": "隣の席との差",
+      "lesson": "lists",
+      "code": "a = [2, 7, 11]\nprint(a[2]-a[1])",
+      "why": "後の値から前の値を引くと、増加量が求められます。 実行結果は「4」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "4",
+        "18",
+        "5"
+      ],
+      "output": "4",
+      "answer": 0
+    },
+    {
+      "id": "py-lists-4",
+      "title": "最大値の位置",
+      "lesson": "lists",
+      "code": "a = [5, 19, 4]\nprint(a.index(max(a)))",
+      "why": "最大値や最小値そのものと、それが入っている位置を区別しましょう。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "19",
+        "1",
+        "4"
+      ],
+      "output": "1",
+      "answer": 1
+    },
+    {
+      "id": "py-lists-5",
+      "title": "要素数を数える",
+      "lesson": "lists",
+      "code": "a = [7, 7, 8, 9]\nprint(len(a))",
+      "why": "同じ数が複数あっても、それぞれ 1 要素として数えます。 実行結果は「4」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "7",
+        "4",
+        "3"
+      ],
+      "output": "4",
+      "answer": 1
+    },
+    {
+      "id": "py-lists-6",
+      "title": "中央の要素",
+      "lesson": "lists",
+      "code": "a = [8, 6, 1, 3, 5]\nprint(a[len(a)//2])",
+      "why": "要素数を 2 で整数除算すると、偶数個の場合は中央の二つのうち右側の添字になります。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "3",
+        "1",
+        "6"
+      ],
+      "output": "1",
+      "answer": 1
+    },
+    {
+      "id": "py-lists-7",
+      "title": "添字をたどる",
+      "lesson": "lists",
+      "code": "a = [2, 0, 1]\nprint(a[a[0]])",
+      "why": "内側の添字で値を取得し、その値を外側の添字として使います。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "0",
+        "1",
+        "2"
+      ],
+      "output": "1",
+      "answer": 1
+    },
+    {
+      "id": "py-lists-8",
+      "title": "末尾に追加",
+      "lesson": "lists",
+      "code": "a = [4, 8]\na.append(9)\nprint(a[-1])",
+      "why": "末尾への追加では元の順番は変わらず、要素数が 1 増えます。 実行結果は「9」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "9",
+        "8",
+        "4"
+      ],
+      "output": "9",
+      "answer": 0
+    },
+    {
+      "id": "py-lists-9",
+      "title": "末尾から削除",
+      "lesson": "lists",
+      "code": "a = [3, 6, 9]\na.pop()\nprint(a[-1])",
+      "why": "削除した位置より後ろの要素は、一つ前の位置に移ります。 実行結果は「6」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "3",
+        "6",
+        "2"
+      ],
+      "output": "6",
+      "answer": 1
+    },
+    {
+      "id": "py-lists-10",
+      "title": "順番を入れ替える",
+      "lesson": "lists",
+      "code": "a=[2,5,8]\na[0],a[2]=a[2],a[0]\nprint(a[0])",
+      "why": "二つの場所の値だけを交換し、それ以外の位置はそのままです。 実行結果は「8」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "5",
+        "2",
+        "8"
+      ],
+      "output": "8",
+      "answer": 2
+    },
+    {
+      "id": "py-lists-11",
+      "title": "昇順に整理",
+      "lesson": "lists",
+      "code": "a=[9,1,5]\na.sort()\nprint(a[0])",
+      "why": "昇順に並べると、先頭が最小、末尾が最大になります。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "5",
+        "9",
+        "1"
+      ],
+      "output": "1",
+      "answer": 2
+    },
+    {
+      "id": "py-lists-12",
+      "title": "表の行と列",
+      "lesson": "lists",
+      "code": "a=[[1,2],[3,4]]\nprint(a[1][0])",
+      "why": "最初の添字が行、次の添字が列です。同じ添字を重ねると対角線上の要素になります。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "4",
+        "3",
+        "2"
+      ],
+      "output": "3",
+      "answer": 1
+    },
+    {
+      "id": "py-lists-13",
+      "title": "コピーを変更する",
+      "lesson": "lists",
+      "code": "a=[5,6]\nb=a.copy()\nb[0]=8\nprint(a[0])",
+      "why": "コピーを変更しても元のデータは変わりません。同じ実体を参照する場合は変化が共有されます。 実行結果は「5」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "8",
+        "6",
+        "5"
+      ],
+      "output": "5",
+      "answer": 2
+    },
+    {
+      "id": "py-lists-14",
+      "title": "部分文字列の長さ",
+      "lesson": "lists",
+      "code": "s=\"abcdef\"\nprint(s[1:4])",
+      "why": "Python のスライスは終了位置を含みません。C++ の substr の第 2 引数は取り出す文字数です。 実行結果は「bcd」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "添字は 0 から始まります。各位置の値を確かめましょう。",
+      "choices": [
+        "abcd",
+        "bcd",
+        "bc"
+      ],
+      "output": "bcd",
+      "answer": 1
+    },
+    {
+      "id": "py-loops-3",
+      "title": "最大値の更新",
+      "lesson": "loops",
+      "code": "a = [2,7,3]\nans = 0\nfor x in a:\n    ans = max(ans,x)\nprint(ans)",
+      "why": "初期値を含めて、今までで最も大きい値または小さい値を残します。 実行結果は「7」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "7",
+        "6",
+        "8"
+      ],
+      "output": "7",
+      "answer": 0
+    },
+    {
+      "id": "py-loops-4",
+      "title": "偶数だけ足す",
+      "lesson": "loops",
+      "code": "a = [1,2,5,8]\nans = 0\nfor x in a:\n    ans += x if x%2==0 else 0\nprint(ans)",
+      "why": "剰余で偶数と奇数を区別し、条件に合うときだけ加算します。 実行結果は「10」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "9",
+        "11",
+        "10"
+      ],
+      "output": "10",
+      "answer": 2
+    },
+    {
+      "id": "py-loops-5",
+      "title": "条件に合う人数",
+      "lesson": "loops",
+      "code": "a = [55,60,70]\nans = 0\nfor x in a:\n    ans += (x>=60)\nprint(ans)",
+      "why": "条件が成立した回数を求めるときは、得点そのものを加える必要はありません。 実行結果は「2」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "output": "2",
+      "answer": 1
+    },
+    {
+      "id": "py-loops-6",
+      "title": "桁をつなぐ",
+      "lesson": "loops",
+      "code": "a = [1,0,4]\nans = 0\nfor x in a:\n    ans = ans*10+x\nprint(ans)",
+      "why": "次の数字を末尾に足す前に、今までの数を 10 倍して一桁分ずらします。 実行結果は「104」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "105",
+        "104",
+        "103"
+      ],
+      "output": "104",
+      "answer": 1
+    },
+    {
+      "id": "py-loops-7",
+      "title": "符号を無視した距離",
+      "lesson": "loops",
+      "code": "a = [-2,4,-1]\nans = 0\nfor x in a:\n    ans += abs(x)\nprint(ans)",
+      "why": "移動方向にかかわらず、それぞれの移動量の絶対値を足します。 実行結果は「7」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "7",
+        "6",
+        "8"
+      ],
+      "output": "7",
+      "answer": 0
+    },
+    {
+      "id": "py-loops-8",
+      "title": "残高を更新",
+      "lesson": "loops",
+      "code": "a = [7,3,18]\nans = 100\nfor x in a:\n    ans -= x\nprint(ans)",
+      "why": "現在の残高から毎回の支出を引きます。最初の予算に戻さないよう注意します。 実行結果は「72」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "72",
+        "73",
+        "71"
+      ],
+      "output": "72",
+      "answer": 0
+    },
+    {
+      "id": "py-loops-9",
+      "title": "ループで二乗を足す",
+      "lesson": "loops",
+      "code": "a = [2,3,4]\nans = 0\nfor x in a:\n    ans += x*x\nprint(ans)",
+      "why": "それぞれを二乗してから合計します。合計を二乗した値とは異なります。 実行結果は「29」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "30",
+        "29",
+        "28"
+      ],
+      "output": "29",
+      "answer": 1
+    },
+    {
+      "id": "py-loops-10",
+      "title": "終点を含まない範囲",
+      "lesson": "loops",
+      "code": "s=0\nfor i in range(1,5):\n    s+=i\nprint(s)",
+      "why": "range の終了値や i < n の n は、実際の繰り返しに含まれません。 実行結果は「10」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "6",
+        "15",
+        "10"
+      ],
+      "output": "10",
+      "answer": 2
+    },
+    {
+      "id": "py-loops-11",
+      "title": "途中で終了",
+      "lesson": "loops",
+      "code": "s=0\nfor x in [3,0,7]:\n    if x==0: break\n    s+=x\nprint(s)",
+      "why": "break に到達すると、残りの要素を調べずにループを終了します。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "3",
+        "0",
+        "10"
+      ],
+      "output": "3",
+      "answer": 0
+    },
+    {
+      "id": "py-loops-12",
+      "title": "読み飛ばす要素",
+      "lesson": "loops",
+      "code": "s=0\nfor x in [4,-2,5]:\n    if x<0: continue\n    s+=x\nprint(s)",
+      "why": "continue はその回の残りの処理を飛ばし、次の回へ進みます。 実行結果は「9」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "4",
+        "9",
+        "7"
+      ],
+      "output": "9",
+      "answer": 1
+    },
+    {
+      "id": "py-loops-13",
+      "title": "倍にする回数",
+      "lesson": "loops",
+      "code": "n=1\nwhile n<9:\n    n*=2\nprint(n)",
+      "why": "while は処理を始める前に毎回条件を確認します。 実行結果は「16」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "9",
+        "16",
+        "8"
+      ],
+      "output": "16",
+      "answer": 1
+    },
+    {
+      "id": "py-loops-14",
+      "title": "二重ループの実行回数",
+      "lesson": "loops",
+      "code": "n=0\nfor i in range(2):\n    for j in range(3):\n        n+=1\nprint(n)",
+      "why": "内側のループは、外側のループが 1 回進むたびに最初から実行されます。 実行結果は「6」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "変数の値を繰り返しごとにメモしましょう。",
+      "choices": [
+        "6",
+        "3",
+        "5"
+      ],
+      "output": "6",
+      "answer": 0
+    },
+    {
+      "id": "py-dicts-3",
+      "title": "登録後の件数",
+      "lesson": "dicts",
+      "code": "d = {\"a\":3, \"b\":7}\nd[\"c\"]=3\nprint(len(d))",
+      "why": "同じキーの値を変えても件数は増えません。新しいキーを登録した場合だけ増えます。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "1",
+        "3",
+        "2"
+      ],
+      "output": "3",
+      "answer": 1
+    },
+    {
+      "id": "py-dicts-4",
+      "title": "項目の削除",
+      "lesson": "dicts",
+      "code": "d = {\"a\":3, \"b\":7}\ndel d[\"b\"]\nprint(len(d))",
+      "why": "削除するキーが存在すれば、そのキーと対応する値が取り除かれます。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "2",
+        "1",
+        "0"
+      ],
+      "output": "1",
+      "answer": 1
+    },
+    {
+      "id": "py-dicts-5",
+      "title": "在庫を増やす",
+      "lesson": "dicts",
+      "code": "d = {\"a\":3, \"b\":7}\nd[\"a\"]+=4\nprint(d[\"a\"])",
+      "why": "キーで指定した値に対しても、数値の複合代入を使えます。 実行結果は「7」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "7",
+        "4",
+        "3"
+      ],
+      "output": "7",
+      "answer": 0
+    },
+    {
+      "id": "py-dicts-6",
+      "title": "二商品の合計",
+      "lesson": "dicts",
+      "code": "d = {\"a\":3, \"b\":7}\nprint(d[\"a\"]+d[\"b\"])",
+      "why": "別々のキーから取り出した数値を使って計算できます。 実行結果は「10」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "10",
+        "4",
+        "7"
+      ],
+      "output": "10",
+      "answer": 0
+    },
+    {
+      "id": "py-dicts-7",
+      "title": "未登録の既定値",
+      "lesson": "dicts",
+      "code": "d = {\"a\":3, \"b\":7}\nprint(d.get(\"z\",5))",
+      "why": "Python の get や C++ の count を利用すると、存在しないキーの扱いを決められます。 実行結果は「5」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "3",
+        "0",
+        "5"
+      ],
+      "output": "5",
+      "answer": 2
+    },
+    {
+      "id": "py-dicts-8",
+      "title": "キーの存在",
+      "lesson": "dicts",
+      "code": "d = {\"a\":3, \"b\":7}\nprint(int(\"b\" in d))",
+      "why": "キーがあるか調べる操作だけでは、新しい項目は登録されません。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "2",
+        "1",
+        "0"
+      ],
+      "output": "1",
+      "answer": 1
+    },
+    {
+      "id": "py-dicts-9",
+      "title": "既存の値を保つ",
+      "lesson": "dicts",
+      "code": "d = {\"a\":3, \"b\":7}\nd.setdefault(\"a\",9)\nprint(d[\"a\"])",
+      "why": "setdefault や emplace は、キーがすでにある場合に既存の値を保持します。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "12",
+        "9",
+        "3"
+      ],
+      "output": "3",
+      "answer": 2
+    },
+    {
+      "id": "py-dicts-10",
+      "title": "項目をコピー",
+      "lesson": "dicts",
+      "code": "d = {\"a\":3, \"b\":7}\nd[\"c\"]=d[\"a\"]\nd[\"a\"]=9\nprint(d[\"c\"])",
+      "why": "数値を別のキーに代入した後で元の値を変えても、コピーした値は変わりません。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "3",
+        "7",
+        "9"
+      ],
+      "output": "3",
+      "answer": 0
+    },
+    {
+      "id": "py-dicts-11",
+      "title": "集計値を倍にする",
+      "lesson": "dicts",
+      "code": "d = {\"a\":3, \"b\":7}\nd[\"b\"]*=2\nprint(d[\"b\"])",
+      "why": "辞書から取り出した値も、掛け算の左右で使えます。 実行結果は「14」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "9",
+        "14",
+        "7"
+      ],
+      "output": "14",
+      "answer": 1
+    },
+    {
+      "id": "py-dicts-12",
+      "title": "内容を消す",
+      "lesson": "dicts",
+      "code": "d = {\"a\":3, \"b\":7}\nd.clear()\nprint(len(d))",
+      "why": "clear は登録内容をすべて取り除きます。その後も同じ変数を使えます。 実行結果は「0」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "0",
+        "2",
+        "1"
+      ],
+      "output": "0",
+      "answer": 0
+    },
+    {
+      "id": "py-dicts-13",
+      "title": "異なる単語の数",
+      "lesson": "dicts",
+      "code": "s=set(\"apple\")\nprint(len(s))",
+      "why": "集合は重複をまとめます。すでに存在する値を追加しても要素数は変わりません。 実行結果は「4」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "3",
+        "5",
+        "4"
+      ],
+      "output": "4",
+      "answer": 2
+    },
+    {
+      "id": "py-dicts-14",
+      "title": "単語の頻度",
+      "lesson": "dicts",
+      "code": "d={}\nfor x in \"aba\":\n    d[x]=d.get(x,0)+1\nprint(d['a'])",
+      "why": "出現するたびに、そのキーの値を 1 増やします。初回は 0 から始めます。 実行結果は「2」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "登録されたキーと現在の値を書き出しましょう。",
+      "choices": [
+        "2",
+        "1",
+        "3"
+      ],
+      "output": "2",
+      "answer": 0
+    },
+    {
+      "id": "py-functions-3",
+      "title": "関数を重ねる",
+      "lesson": "functions",
+      "code": "def f(x):\n    return x+3\nprint(f(f(1)))",
+      "why": "内側の関数を先に計算し、その戻り値を外側の引数にします。 実行結果は「7」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "3",
+        "4",
+        "7"
+      ],
+      "output": "7",
+      "answer": 2
+    },
+    {
+      "id": "py-functions-4",
+      "title": "関数の中で条件分岐",
+      "lesson": "functions",
+      "code": "def f(x):\n    return 0 if x<0 else x\nprint(f(-7))",
+      "why": "条件に応じて返す値を切り替えられます。 実行結果は「0」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "0",
+        "-7",
+        "7"
+      ],
+      "output": "0",
+      "answer": 0
+    },
+    {
+      "id": "py-functions-5",
+      "title": "税込み価格を返す",
+      "lesson": "functions",
+      "code": "def f(x):\n    return x*110//100\nprint(f(120))",
+      "why": "入力した価格に税率を掛け、ここでは整数の金額に直しています。 実行結果は「132」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "132",
+        "120",
+        "12"
+      ],
+      "output": "132",
+      "answer": 0
+    },
+    {
+      "id": "py-functions-6",
+      "title": "余りを返す関数",
+      "lesson": "functions",
+      "code": "def f(x):\n    return x%10\nprint(f(269))",
+      "why": "10 で割った余りには、正の整数の一の位が残ります。 実行結果は「9」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "9",
+        "26",
+        "2"
+      ],
+      "output": "9",
+      "answer": 0
+    },
+    {
+      "id": "py-functions-7",
+      "title": "絶対値の差",
+      "lesson": "functions",
+      "code": "def f(x):\n    return abs(x)\nprint(f(-8)-f(3))",
+      "why": "絶対値の計算が終わってから二つの結果の差を求めます。 実行結果は「5」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "5",
+        "-11",
+        "11"
+      ],
+      "output": "5",
+      "answer": 0
+    },
+    {
+      "id": "py-functions-8",
+      "title": "経過時間の単位",
+      "lesson": "functions",
+      "code": "def f(x):\n    return 60*x\nprint(f(2)+15)",
+      "why": "分単位の値を秒に換算し、さらに秒数を加えます。 実行結果は「135」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "102",
+        "135",
+        "1350"
+      ],
+      "output": "135",
+      "answer": 1
+    },
+    {
+      "id": "py-functions-9",
+      "title": "切り上げで必要な箱数",
+      "lesson": "functions",
+      "code": "def f(x):\n    return (x+3)//4\nprint(f(9))",
+      "why": "1 箱 4 個の場合、個数に 3 を足してから整数除算すると、端数を切り上げられます。 実行結果は「3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "2",
+        "4",
+        "3"
+      ],
+      "output": "3",
+      "answer": 2
+    },
+    {
+      "id": "py-functions-10",
+      "title": "平方の合計",
+      "lesson": "functions",
+      "code": "def f(x):\n    return x*x\nprint(f(3)+f(4))",
+      "why": "各引数の二乗を別々に求め、最後に足します。 実行結果は「25」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "25",
+        "49",
+        "7"
+      ],
+      "output": "25",
+      "answer": 0
+    },
+    {
+      "id": "py-functions-11",
+      "title": "上限のある得点",
+      "lesson": "functions",
+      "code": "def f(x):\n    return min(x,100)\nprint(f(112)+f(96))",
+      "why": "各回の得点に上限を適用した後、二つの点数を合計します。 実行結果は「196」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "100",
+        "196",
+        "208"
+      ],
+      "output": "196",
+      "answer": 1
+    },
+    {
+      "id": "py-functions-12",
+      "title": "真偽を整数で返す",
+      "lesson": "functions",
+      "code": "def f(x):\n    return int(x%3==0)\nprint(f(9)+f(4))",
+      "why": "等しい場合には剰余が 0 になります。真を 1、偽を 0 に変換します。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "1",
+        "0",
+        "2"
+      ],
+      "output": "1",
+      "answer": 0
+    },
+    {
+      "id": "py-functions-13",
+      "title": "値渡しとローカル変数",
+      "lesson": "functions",
+      "code": "def f(x):\n    x+=1\n    return x\nn=4\nm=f(n)\nprint(n)",
+      "why": "引数の整数に新しい値を代入しても、呼び出し元の変数には代入されません。 実行結果は「4」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "5",
+        "4",
+        "9"
+      ],
+      "output": "4",
+      "answer": 1
+    },
+    {
+      "id": "py-functions-14",
+      "title": "引数の既定値",
+      "lesson": "functions",
+      "code": "def f(p,n=2):\n    return p*n\nprint(f(7)+f(3,1))",
+      "why": "呼び出しで引数を省略した場合は、定義側の既定値が使われます。 実行結果は「17」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "引数を代入し、戻り値を順番に求めましょう。",
+      "choices": [
+        "10",
+        "17",
+        "20"
+      ],
+      "output": "17",
+      "answer": 1
+    },
+    {
+      "id": "py-tests-3",
+      "title": "除数がゼロの場合",
+      "lesson": "tests",
+      "code": "n = 0\nprint(12//n if n else -1)",
+      "why": "条件式では選ばれた側だけを評価するので、ここでは 0 での除算を避けられます。 実行結果は「-1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "12",
+        "-1",
+        "0"
+      ],
+      "output": "-1",
+      "answer": 1
+    },
+    {
+      "id": "py-tests-4",
+      "title": "範囲を外れた点数",
+      "lesson": "tests",
+      "code": "n = 101\nprint(min(100,max(0,n)))",
+      "why": "最大値を超える得点を上限で切ります。上限ちょうどと直後を比較してみましょう。 実行結果は「100」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "0",
+        "101",
+        "100"
+      ],
+      "output": "100",
+      "answer": 2
+    },
+    {
+      "id": "py-tests-5",
+      "title": "うるう年の二月",
+      "lesson": "tests",
+      "code": "y = 2024\nprint(29 if y%4==0 and y%100!=0 or y%400==0 else 28)",
+      "why": "4 の倍数のうち、100 の倍数は 400 の倍数のときだけうるう年です。 実行結果は「29」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "29",
+        "28",
+        "30"
+      ],
+      "output": "29",
+      "answer": 0
+    },
+    {
+      "id": "py-tests-6",
+      "title": "負の整数の割り算",
+      "lesson": "tests",
+      "code": "x = -7\nprint(x//3)",
+      "why": "Python の // は負の無限大の方向に丸めます。C++ の整数除算は 0 の方向に小数部分を捨てます。 実行結果は「-3」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "-3",
+        "2",
+        "-2"
+      ],
+      "output": "-3",
+      "answer": 0
+    },
+    {
+      "id": "py-tests-7",
+      "title": "最終バスの判定",
+      "lesson": "tests",
+      "code": "h = 22\nprint(int(h<=22))",
+      "why": "最終便と同じ時刻を受け付けるかどうかは、比較に等号を含めるかで決まります。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "0",
+        "1",
+        "22"
+      ],
+      "output": "1",
+      "answer": 1
+    },
+    {
+      "id": "py-tests-8",
+      "title": "ログイン試行の上限",
+      "lesson": "tests",
+      "code": "n = 2\nprint(int(n+1>=3))",
+      "why": "失敗数を増やした後に比較すると、新しい値で判定されます。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "3",
+        "0",
+        "1"
+      ],
+      "output": "1",
+      "answer": 2
+    },
+    {
+      "id": "py-tests-9",
+      "title": "残りページ数の端数",
+      "lesson": "tests",
+      "code": "n = 20\nprint((n+9)//10)",
+      "why": "1 ページ 10 件で割り切れる場合に 1 ページ余分に数えないように確認します。 実行結果は「2」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "output": "2",
+      "answer": 1
+    },
+    {
+      "id": "py-tests-10",
+      "title": "時刻の繰り上がり",
+      "lesson": "tests",
+      "code": "h = 23\nprint((h+3)%24)",
+      "why": "24 時間制で日付をまたぐときは、24 で割った余りで時刻を求められます。 実行結果は「2」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "2",
+        "26",
+        "3"
+      ],
+      "output": "2",
+      "answer": 0
+    },
+    {
+      "id": "py-tests-11",
+      "title": "重なる予約の長さ",
+      "lesson": "tests",
+      "code": "a = 2\nb = 5\nc = 5\nd = 9\nprint(max(0,min(b,d)-max(a,c)))",
+      "why": "共通区間の終点と始点が同じとき、重複する時間は 0 です。 実行結果は「0」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "0",
+        "1",
+        "3"
+      ],
+      "output": "0",
+      "answer": 0
+    },
+    {
+      "id": "py-tests-12",
+      "title": "負の金額に対する下限",
+      "lesson": "tests",
+      "code": "price = 300\ncoupon = 500\nprint(max(price-coupon,0))",
+      "why": "クーポン額が購入額を上回った場合を考えます。 実行結果は「0」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "200",
+        "-200",
+        "0"
+      ],
+      "output": "0",
+      "answer": 2
+    },
+    {
+      "id": "py-tests-13",
+      "title": "大文字と小文字の区別",
+      "lesson": "tests",
+      "code": "s=\"Yes\"\nprint(int(s==\"yes\"))",
+      "why": "文字列の比較では大文字と小文字は別の文字です。 実行結果は「0」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "3",
+        "0",
+        "1"
+      ],
+      "output": "0",
+      "answer": 1
+    },
+    {
+      "id": "py-tests-14",
+      "title": "同点の最初の位置",
+      "lesson": "tests",
+      "code": "a = [3,7,7,1]\nprint(a.index(max(a)))",
+      "why": "最大値が複数あるとき、最初に見つかった位置を返しています。 実行結果は「1」です。",
+      "task": "このコードを実行すると、何が表示されますか。",
+      "hint": "境界の前後でも同じ結果になるか考えましょう。",
+      "choices": [
+        "2",
+        "7",
+        "1"
+      ],
+      "output": "1",
+      "answer": 2
+    }
+  ]
+}

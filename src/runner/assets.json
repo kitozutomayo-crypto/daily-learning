@@ -1,0 +1,17 @@
+{
+  "python": [
+    "pyodide.js",
+    "pyodide.asm.js",
+    "pyodide.asm.wasm",
+    "python_stdlib.zip",
+    "pyodide-lock.json"
+  ],
+  "cpp": [
+    "bundle.js",
+    "llvm.core.wasm",
+    "llvm.core2.wasm",
+    "llvm.core3.wasm",
+    "llvm.core4.wasm",
+    "llvm-resources.tar"
+  ]
+}
