@@ -127,14 +127,19 @@ test('rotate 3 questions per language per study day with full coverage by day 67
     assert.equal(new Set(days.flatMap((s) => s.programming[lang])).size, 200)
   }
 })
-test('v2 progress requires all 6 assigned IDs and 10 terms, legacy progress survives', () => {
+test('v2 progress requires 3 in either language and 10 terms, legacy progress survives', () => {
   const s = { ...old, completed_word_ids: old.word_ids, programming: assign(old, []) }
   assert.deepEqual(completed(s, 'python'), [old.problem_id])
   assert.deepEqual(completed(s, 'cpp'), [])
   assert.equal(finished(s), false)
   const all = [...s.programming.python, ...s.programming.cpp]
-  s.programming.done = [...all.slice(0, 5), all[0]]
+  s.programming.done = [all[0], all[1], all[3], all[4], all[0]]
   assert.equal(finished(s), false)
+  for (const lang of ['python', 'cpp']) {
+    s.programming.done = [...s.programming[lang]]
+    assert.equal(finished(s), true)
+    assert.equal(finished({ ...s, completed_word_ids: old.word_ids.slice(1) }), false)
+  }
   s.programming.done = all
   assert.equal(finished(s), true)
   assert.equal(finished({ ...s, completed_word_ids: old.word_ids.slice(1) }), false)

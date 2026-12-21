@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import {
   EditorView,
   keymap,
@@ -123,6 +123,7 @@ function Result({ info }) {
   )
 }
 export default function CodeLab({ problem: p, uid, onPass, saving, done }) {
+  const stdinId = useId()
   const write = p.kind === 'write'
   const draftKey = 'daily-learning-code-v2:' + uid + ':' + p.id
   const host = useRef(null),
@@ -303,7 +304,7 @@ export default function CodeLab({ problem: p, uid, onPass, saving, done }) {
         ))}
       </div>
       <div className="stdin">
-        <label htmlFor="stdin">標準入力</label>
+        <label htmlFor={stdinId}>標準入力</label>
         {write && (
           <button
             onClick={() => {
@@ -320,7 +321,7 @@ export default function CodeLab({ problem: p, uid, onPass, saving, done }) {
   プログラムが読み込むデータです。自由に変更できます。
 </p>
       <textarea
-        id="stdin"
+        id={stdinId}
         value={input}
         disabled={!!stage}
         placeholder="入力がない場合は空欄のまま実行"

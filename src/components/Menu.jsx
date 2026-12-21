@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   BookOpen,
+  BookOpenText,
   Menu as Bars,
   X,
   Code2,
@@ -22,6 +23,7 @@ const pages = [
   ['python', 'Python', Code2],
   ['cpp', 'C++', Braces],
   ['practice', '自由練習', Library],
+  ['dictionary', '文法辞典', BookOpenText],
   ['history', '学習履歴', History],
 ]
 const fontKey = 'dl-font-v2'

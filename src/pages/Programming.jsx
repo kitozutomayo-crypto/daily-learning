@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowRight, Check } from 'lucide-react'
 import { byId, selected, completed, kindName, languages } from '../course'
 import Choices from '../components/Choices'
+import { GrammarLinks } from '../dictionary/Navigation'
 import CodeLab from '../components/CodeLab'
 
 export function Question({ uid, problem: p, readOnly = false, saving = false, onPass, done = false }) {
@@ -53,6 +54,7 @@ export function Question({ uid, problem: p, readOnly = false, saving = false, on
           <details>
             <summary>解答例</summary>
             <pre className="solution">{p.solution}</pre>
+            <GrammarLinks problem={p} />
             {p.source && (
               <a href={p.source} target="_blank" rel="noopener noreferrer">
                 関連問題を AtCoder で見る ↗
@@ -74,6 +76,7 @@ export function Question({ uid, problem: p, readOnly = false, saving = false, on
               <>
                 <p>{p.why}</p>
                 {p.fix && <pre>{p.fix}</pre>}
+                <GrammarLinks problem={p} />
               </>
             }
           />

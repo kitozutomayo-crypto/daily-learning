@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  BookOpenText,
   Check,
   ChevronRight,
   Code2,
@@ -113,6 +114,11 @@ export default function Home({ session, sessions, go }) {
           onClick={() => go('practice')}
         />
       </nav>
+      <button className="dl-home" onClick={() => go('dictionary')}>
+        <span><BookOpenText size={23} /></span>
+        <div><b>文法辞典</b><small>Python・C++　日本語 / 中文</small></div>
+        <ChevronRight size={19} />
+      </button>
       <div className="stats-grid">
         <div>
           <b>{sessions.filter(finished).length}</b>

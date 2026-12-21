@@ -13,6 +13,8 @@ import Menu from './components/Menu'
 import { Contact } from './components/Contact'
 import { completed } from './course'
 import Practice from './pages/Practice'
+import { DictionaryHost, useDictionary } from './dictionary/Navigation'
+import Dictionary from './dictionary/Dictionary'
 
 function Loading() {
   return (
@@ -203,8 +205,17 @@ function Account({ email }) {
 }
 
 function StudyApp({ uid, guest, email, exitApp, initial }) {
+  const [page, setPage] = useState(initial === 'dictionary' ? 'home' : initial)
+  return (
+    <DictionaryHost uid={uid} screen={Dictionary} from={page} start={initial === 'dictionary'}>
+      <StudyContent {...{ uid, guest, email, exitApp, page, setPage }} />
+    </DictionaryHost>
+  )
+}
+
+function StudyContent({ uid, guest, email, exitApp, page, setPage }) {
   const { sessions, loading, saving, today, error, load, update, temporary } = useSessions(uid)
-  const [page, setPage] = useState(initial)
+  const openDictionary = useDictionary()
   const [selectedDate, setSelectedDate] = useState(today)
   const [fromHistory, setFromHistory] = useState(false)
   const [exitError, setExitError] = useState('')
@@ -227,6 +238,7 @@ function StudyApp({ uid, guest, email, exitApp, initial }) {
   }[page]
 
   function go(target, day) {
+    if (target === 'dictionary') return openDictionary({ lang: page === 'cpp' ? 'cpp' : 'python' })
     setPage(target)
     setFromHistory(
       !!day && (page === 'history' || fromHistory) && ['japanese', 'python', 'cpp'].includes(target),
